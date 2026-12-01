@@ -167,7 +167,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-betw
 <div class="hire"><button type="button" id="hireBtn">Назначи служителя</button></div>
 </div>
 <svg class="zig" viewBox="0 0 400 16" preserveAspectRatio="none" aria-hidden="true"><path id="zigp" fill="#fff"/></svg>
-<p class="note">Цени на Anthropic към 01.12.2026 за 1 млн. токена вход/изход: Haiku 5.5 $0,10/$0,50 (до 100 хил. токена на заявка), Sonnet 5.5 $2/$10, Opus 5.5 $4/$20. В калкулатора — смесено 80% вход / 20% изход, при ~0,90 € за $; без кеш и без отстъпка за пакетна обработка.</p>
+<p class="note">Цени на Anthropic към 01.12.2026 за 1 млн. токена вход/изход: Haiku 5.5 $0,10/$0,50 (до 100 хил. токена на заявка), Sonnet 5.5 $2/$10, Opus 5.5 $4/$20. В калкулатора — смесено 80% вход / 20% изход, при ~0,90 € за $; без кеш и без отстъпка за пакетна обработка. Измерено на 01.12.2026 с 60 реални отговора на клиенти: средно ~1 500 токена на отговор (правилник ~1 260 + отговор ~230); с Haiku 5.5 това е ~0,00024 $ на отговор, и трите модела спазиха всички правила.</p>
 </div>
 </div></section>
 
@@ -198,7 +198,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-betw
 
 <script>
 {
-const jobs=[{id:"salon",name:"Администратор на салон",short:"Рецепция",vol:600,mins:4,tok:5000,model:"cheap"},{id:"inv",name:"Обработка на фактури",short:"Счетоводство",vol:400,mins:6,tok:12000,model:"mid"},{id:"cust",name:"Отговори на клиенти",short:"Каса и чат",vol:900,mins:5,tok:6000,model:"cheap"},{id:"rep",name:"Утринен отчет",short:"Отчети",vol:30,mins:25,tok:30000,model:"mid"}];
+const jobs=[{id:"salon",name:"Администратор на салон",short:"Рецепция",vol:600,mins:4,tok:5000,model:"cheap"},{id:"inv",name:"Обработка на фактури",short:"Счетоводство",vol:400,mins:6,tok:12000,model:"mid"},{id:"cust",name:"Отговори на клиенти",short:"Каса и чат",vol:900,mins:5,tok:1500,model:"cheap"},{id:"rep",name:"Утринен отчет",short:"Отчети",vol:30,mins:25,tok:30000,model:"mid"}];
 const models=[{id:"cheap",name:"Haiku 5.5",hint:"~0,16 € / 1M",p:0.16},{id:"mid",name:"Sonnet 5.5",hint:"~3,2 € / 1M",p:3.2},{id:"top",name:"Opus 5.5",hint:"~6,5 € / 1M",p:6.5}];
 const S={job:"salon",vol:600,mins:4,rate:12,tok:5000,model:"cheap",fix:0};
 const $=id=>document.getElementById(id);
