@@ -1,0 +1,262 @@
+<!doctype html>
+<html lang="bg">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="AI на сметка — AI служители за малкия бизнес, с реалната им цена. Калкулатор на заплатата на AI служител, безплатни шаблони, видеа.">
+<title>AI на сметка</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;700&family=IBM+Plex+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion-leaning landing page for small-business owners
+   IDEA three skins of one shop: the night shift, the cash register, the floor plan
+   PICTURE a large illustrated scene per skin that reacts to the calculator (sign, register display, highlighted station)
+   COLOUR night: navy #0d1630 + amber windows; register: thermal white + red + green; blueprint: #1f4fbf + white lines
+   TYPE IBM Plex Sans 700 + IBM Plex Mono
+   LAYOUT scene band full-bleed with title in its quiet corner, calculator below on the skin's ground; phone: scene, title, slip, inputs */
+:root{color-scheme:light;--amber:#E8B43A;--paper:#fff;--paperink:#16223B;--papersoft:#5a6478;--paperline:#e3e6ec}
+body{margin:0;font:16px/1.55 "IBM Plex Sans",system-ui,sans-serif;overflow-x:clip;background:var(--bg);color:var(--ink)}
+*{box-sizing:border-box;min-width:0}
+body[data-skin=night]{--bg:#0d1630;--ink:#eef2fb;--soft:#a9b4cf;--card:#15214a;--line:#2a3a6b;--accent:#E8B43A;--accentink:#16223B;--link:#ffd27a}
+body[data-skin=register]{--bg:#f6f4ef;--ink:#16223B;--soft:#5a6478;--card:#ffffff;--line:#ddd8cc;--accent:#c23b22;--accentink:#ffffff;--link:#a52f19}
+body[data-skin=plan]{--bg:#1f4fbf;--ink:#ffffff;--soft:#d3defa;--card:#ffffff;--line:rgba(255,255,255,.35);--accent:#ffd84d;--accentink:#13306f;--link:#ffe680}
+body[data-skin=register]{background-image:radial-gradient(rgba(22,34,59,.08) 1px,transparent 1.2px);background-size:9px 9px}
+body[data-skin=plan]{background-image:linear-gradient(rgba(255,255,255,.12) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.12) 1px,transparent 1px),linear-gradient(rgba(255,255,255,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.05) 1px,transparent 1px);background-size:100px 100px,100px 100px,20px 20px,20px 20px}
+body[data-skin=night]{background-image:radial-gradient(1200px 500px at 70% -10%,#22336b 0,transparent 70%)}
+a{color:var(--link)}
+.band{padding-block:clamp(28px,4vw,56px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:9;background:var(--bg);border-bottom:1px solid var(--line);padding-block:10px}
+body::before{content:"";position:fixed;inset:0 0 auto 0;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:10}
+.nav{display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:19px;color:var(--ink);text-decoration:none;margin-right:auto}
+.skins{display:flex;gap:6px;flex-wrap:wrap}
+.skins button{font:500 14px "IBM Plex Sans",sans-serif;padding:8px 12px;min-height:40px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--ink);cursor:pointer}
+.skins button[aria-pressed=true]{background:var(--accent);color:var(--accentink);border-color:var(--accent)}
+.cta{background:var(--accent);color:var(--accentink)!important;padding:8px 14px;border-radius:8px;text-decoration:none;font-weight:700;font-size:15px}
+.scene{position:relative;height:clamp(300px,42vw,520px);overflow:hidden;border-bottom:1px solid var(--line)}
+.scene svg{position:absolute;inset:0;width:100%;height:100%}
+.scene .title{position:absolute;left:max(5vw,16px);top:clamp(20px,4vw,48px);max-width:min(560px,86vw);z-index:2}
+.scene .title p{margin:0;font-size:clamp(16px,1.6vw,19px);color:var(--soft);max-width:44ch}
+h1{font-size:clamp(32px,5vw,58px);line-height:1.02;letter-spacing:-.02em;margin:0 0 12px}
+body[data-skin=register] .scene .title{background:rgba(246,244,239,.86);padding:14px 16px;border-radius:12px}
+h2{font-size:clamp(26px,3vw,34px);line-height:1.1;letter-spacing:-.02em;margin:0 0 8px}
+h3{font-size:19px;margin:0 0 6px}
+.lead{font-size:18px;color:var(--soft);max-width:62ch;margin:0}
+.calc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,3vw,44px);align-items:start}
+.inputs{background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:14px;padding:22px;display:grid;gap:16px}
+body[data-skin=plan] .inputs{color:#13306f;--soft:#4a5d8a;--line:#d5def3}
+body[data-skin=plan] .inputs .row output{color:#13306f}
+.lab{font-weight:500;font-size:15px;margin-bottom:8px}
+.presets{display:flex;flex-wrap:wrap;gap:8px}
+.presets button,.quiz button{font:inherit;font-size:15px;padding:9px 13px;border-radius:999px;border:1px solid var(--line);background:transparent;color:inherit;cursor:pointer;min-height:44px}
+.presets button[aria-pressed=true],.quiz button[aria-pressed=true]{background:var(--accent);color:var(--accentink);border-color:var(--accent)}
+.row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 12px;align-items:center}
+.row label{font-weight:500;font-size:15px}
+.row output{font-family:"IBM Plex Mono",monospace;font-weight:700;white-space:nowrap}
+.row input[type=range]{grid-column:1/-1;width:100%;accent-color:var(--accent);height:28px}
+.models{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.models label{border:1px solid var(--line);border-radius:10px;padding:10px;cursor:pointer;font-size:14px;display:grid;gap:2px;position:relative}
+.models input{position:absolute;opacity:0}
+.models label:has(input:checked){border-color:var(--accent);box-shadow:0 0 0 2px var(--accent) inset}
+.models small{color:var(--soft)}
+.slip{position:sticky;top:76px}
+.paper{position:relative;background:var(--paper);color:var(--paperink);border-radius:14px 14px 0 0;padding:24px 26px 16px;font-family:"IBM Plex Mono",monospace;box-shadow:0 18px 30px -12px rgba(0,0,0,.4)}
+.zig{display:block;width:100%;height:16px}
+.paper h2{font-family:"IBM Plex Mono",monospace;font-size:16px;letter-spacing:.06em;text-align:center;margin:0 0 10px}
+.dash{border-top:2px dashed var(--paperline);margin:12px 0}
+.li{display:flex;gap:8px;font-size:15px;padding:3px 0}
+.li span:nth-child(2){flex:1;border-bottom:2px dotted var(--paperline);transform:translateY(-6px)}
+.li b{white-space:nowrap}
+.pay{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+.pay .big{font-size:clamp(38px,5vw,56px);font-weight:700;color:#176b46;white-space:nowrap;letter-spacing:-.02em}
+.vs{font-size:15px;color:var(--papersoft)}
+.bars{display:grid;gap:8px;margin:14px 0 4px;font-size:13px}
+.bar{display:grid;grid-template-columns:7.5em minmax(0,1fr) auto;gap:8px;align-items:center}
+.bar i{display:block;height:14px;border-radius:3px;background:#c4cad4;transition:width .5s}
+.bar.ai i{background:#1F8A5B}
+.bar em{font-style:normal;white-space:nowrap}
+.hire{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:14px}
+.hire button{font:700 15px "IBM Plex Sans",sans-serif;padding:12px 18px;min-height:44px;border-radius:8px;border:0;background:#16223B;color:#fff;cursor:pointer}
+.stamp{position:absolute;right:18px;top:56px;border:4px solid #c23b22;color:#c23b22;font-weight:700;font-size:22px;letter-spacing:.08em;padding:4px 12px;border-radius:6px;transform:rotate(-12deg);opacity:0;pointer-events:none;background:rgba(255,255,255,.6)}
+.stamp.on{animation:stamp .35s ease-out forwards}
+@keyframes stamp{0%{opacity:0;transform:rotate(-12deg) scale(1.8)}100%{opacity:.9;transform:rotate(-12deg) scale(1)}}
+details{margin-top:12px;font-size:14px;color:var(--papersoft)}
+details summary{cursor:pointer;color:var(--paperink);font-family:"IBM Plex Sans",sans-serif;font-weight:500}
+.note{font-size:13px;color:var(--soft);margin:12px 0 0}
+.find{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:28px;margin-top:22px;align-items:start}
+.quiz,.goal,.card,.ser{background:var(--card);border:1px solid var(--line);border-radius:14px}
+body[data-skin=plan] .quiz,body[data-skin=plan] .goal,body[data-skin=plan] .card,body[data-skin=plan] .ser{color:#13306f;--soft:#4a5d8a;--line:#d5def3}
+.quiz{padding:20px;display:grid;gap:16px}
+.quiz .q{font-weight:500;margin-bottom:8px}
+.quiz .opts{display:flex;flex-wrap:wrap;gap:8px}
+.answer{border-top:2px dashed var(--line);padding-top:14px;display:grid;gap:8px}
+.answer b{font-size:19px}
+.goals{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.goal{padding:18px;display:grid;gap:8px;align-content:start;text-align:left;font:inherit;color:inherit;cursor:pointer;transition:transform .15s}
+.goal:hover,.goal:focus-visible{transform:translateY(-3px);outline:2px solid var(--accent)}
+.goal ul{margin:0;padding-left:18px;font-size:15px}
+.goal .go{font-size:14px;font-weight:700}
+.series{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:22px}
+.ser{padding:18px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:14px}
+.badge{width:56px;height:56px;border-radius:12px;display:grid;place-items:center;background:var(--accent);color:var(--accentink);font-weight:700;font-size:12px;text-align:center;line-height:1.1}
+.ser p{margin:0;color:var(--soft);font-size:15px}
+.ser ol{margin:8px 0 0;padding-left:20px;font-size:15px}
+.lib{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:22px}
+.card{padding:18px;display:flex;flex-direction:column;gap:10px}
+.card p{margin:0;color:var(--soft);font-size:15px}
+.card pre{margin:0;background:rgba(127,127,127,.1);border-radius:8px;padding:12px;font:13px/1.5 "IBM Plex Mono",monospace;white-space:pre-wrap;overflow-wrap:anywhere;max-height:140px;overflow:auto}
+.card button{align-self:flex-start;font:inherit;font-size:15px;padding:10px 14px;min-height:44px;border-radius:8px;border:1px solid currentColor;background:transparent;color:inherit;cursor:pointer}
+.contact{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:28px;align-items:center;border-top:1px solid var(--line)}
+.btn{display:inline-block;background:var(--accent);color:var(--accentink);text-decoration:none;font-weight:700;padding:14px 22px;border-radius:10px;font-size:17px}
+footer{font-size:14px;color:var(--soft)}
+footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between}
+.twinkle{animation:tw 3s ease-in-out infinite alternate}
+@keyframes tw{to{opacity:.25}}
+.pulse{animation:pu 1.6s ease-in-out infinite}
+@keyframes pu{50%{transform:scale(1.15)}}
+.roll{animation:roll 6s linear infinite}
+@keyframes roll{to{transform:translateY(-40px)}}
+@media(prefers-reduced-motion:reduce){.twinkle,.pulse,.roll,.stamp.on{animation:none}.stamp.on{opacity:.9}}
+@media(max-width:900px){.calc,.find,.contact{grid-template-columns:minmax(0,1fr)}.slip{position:static;order:-1}.lib{grid-template-columns:repeat(2,minmax(0,1fr))}.series{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.goals,.lib,.models{grid-template-columns:minmax(0,1fr)}.cta{display:none}.scene{height:auto}.scene .title{position:static;max-width:none;padding:20px max(5vw,16px) 8px}body[data-skin=register] .scene .title{background:none;padding:20px max(5vw,16px) 8px;border-radius:0}.scene svg{position:relative;display:block;height:auto;aspect-ratio:1/0.92}}
+</style>
+</head>
+<body>
+
+<header class="band"><div class="wrap nav">
+<a class="brand" href="#top"><svg width="28" height="32" viewBox="0 0 30 34" aria-hidden="true"><rect x="7" y="0" width="3" height="4" fill="#E8B43A"/><rect x="13.5" y="0" width="3" height="4" fill="#E8B43A"/><rect x="20" y="0" width="3" height="4" fill="#E8B43A"/><path d="M3 4h24v25l-3 4-3-4-3 4-3-4-3 4-3-4-3 4-3-4z" fill="#1F8A5B"/><text x="15" y="21" text-anchor="middle" font-family="IBM Plex Sans,sans-serif" font-weight="700" font-size="11" fill="#fff">AI</text></svg>AI на сметка</a>
+<div class="skins" role="group" aria-label="Тема на сайта">
+<button type="button" data-s="register">Касов апарат</button><button type="button" data-s="night">Нощна смяна</button>
+</div>
+<a class="cta" href="#zapitvane">Запитване</a>
+</div></header>
+
+<main id="top">
+<section class="scene" aria-label="Илюстрация">
+<div class="title"><h1 id="heroT"></h1><p id="heroP"></p></div>
+<svg id="art" role="img" aria-label="Илюстрация на AI служител на работа"></svg>
+</section>
+
+<section class="band" id="kalkulator"><div class="wrap calc">
+<form class="inputs" id="f" aria-label="Параметри на AI служителя">
+<div><div class="lab">Длъжност</div><div class="presets" id="presets"></div></div>
+<div class="row"><label for="vol">Задачи на месец</label><output id="volO"></output><input type="range" id="vol" min="20" max="3000" step="10"></div>
+<div class="row"><label for="mins">Минути ръчна работа на задача</label><output id="minsO"></output><input type="range" id="mins" min="1" max="30" step="1"></div>
+<div class="row"><label for="rate">Цена на час ръчен труд</label><output id="rateO"></output><input type="range" id="rate" min="5" max="40" step="1"></div>
+<div class="row"><label for="tok">Токени на задача (вход + изход)</label><output id="tokO"></output><input type="range" id="tok" min="1000" max="40000" step="500"></div>
+<div><div class="lab">Модел</div><div class="models" id="models"></div></div>
+<div class="row"><label for="fix">Други месечни разходи</label><output id="fixO"></output><input type="range" id="fix" min="0" max="60" step="1"></div>
+</form>
+<div class="slip" aria-live="polite">
+<div class="paper">
+<h2>ФИШ ЗА ЗАПЛАТА</h2>
+<div class="stamp" id="stamp" aria-hidden="true">НАЗНАЧЕН</div>
+<div class="li"><span>Длъжност</span><span></span><b id="sJob"></b></div>
+<div class="li"><span>Работно време</span><span></span><b>24 / 7</b></div>
+<div class="li"><span>Задачи</span><span></span><b id="sVol"></b></div>
+<div class="li"><span>Модел</span><span></span><b id="sModel"></b></div>
+<div class="dash"></div>
+<div class="pay"><span>Заплата / мес.</span><span class="big" id="sPay"></span></div>
+<div class="vs" id="sVs"></div>
+<div class="bars" id="sBars"></div>
+<div class="dash"></div>
+<div class="li"><span>Спестени часове</span><span></span><b id="sHours"></b></div>
+<div class="li"><span>Остават в бизнеса</span><span></span><b id="sSave"></b></div>
+<details><summary>Как е сметнато</summary><p id="sHow" style="margin:8px 0 0"></p></details>
+<div class="hire"><button type="button" id="hireBtn">Назначи служителя</button></div>
+</div>
+<svg class="zig" viewBox="0 0 400 16" preserveAspectRatio="none" aria-hidden="true"><path id="zigp" fill="#fff"/></svg>
+<p class="note">Цени на Anthropic към 01.12.2026 за 1 млн. токена вход/изход: Haiku 5.5 $0,10/$0,50 (до 100 хил. токена на заявка), Sonnet 5.5 $2/$10, Opus 5.5 $4/$20. В калкулатора — смесено 80% вход / 20% изход, при ~0,90 € за $; без кеш и без отстъпка за пакетна обработка.</p>
+</div>
+</div></section>
+
+<section class="band" id="celi"><div class="wrap">
+<h2>Намери своя AI служител</h2>
+<p class="lead">Три въпроса — или избери цел директно.</p>
+<div class="find"><div class="quiz" id="quiz"></div><div class="goals" id="goals"></div></div>
+</div></section>
+
+<section class="band" id="rubriki"><div class="wrap">
+<h2>Четири рубрики, всяка седмица — едно видео</h2>
+<p class="lead">Всяка автоматизация е изградена и тествана на живо. Първите видеа излизат скоро в <a href="https://www.youtube.com/@ainasmetka">@ainasmetka</a>.</p>
+<div class="series" id="series"></div>
+</div></section>
+
+<section class="band" id="shabloni"><div class="wrap">
+<h2>Безплатни шаблони</h2>
+<p class="lead">Копирай и пусни в Claude или друг AI асистент. Без регистрация.</p>
+<div class="lib" id="lib"></div>
+</div></section>
+
+<section class="band" id="zapitvane"><div class="wrap contact" style="padding-top:28px">
+<div><h2>Искаш същото във твоя бизнес?</h2><p class="lead">Опиши задачата — отговарям с оценка на заплатата на AI служителя.</p></div>
+<div><a class="btn" href="https://forms.gle/DWXSZbPYCDaDiU8M8">Изпрати запитване</a><p class="note">Формата е в Google Forms; имейл адресът ми не е публичен.</p></div>
+</div></section>
+</main>
+<footer class="band"><div class="wrap"><span>AI на сметка — AI служители за малкия бизнес, с реалната им цена</span><span>Видеата използват AI глас и монтаж; всяка автоматизация е изградена и тествана от автора.</span></div></footer>
+
+<script>
+{
+const jobs=[{id:"salon",name:"Администратор на салон",short:"Рецепция",vol:600,mins:4,tok:5000,model:"cheap"},{id:"inv",name:"Обработка на фактури",short:"Счетоводство",vol:400,mins:6,tok:12000,model:"mid"},{id:"cust",name:"Отговори на клиенти",short:"Каса и чат",vol:900,mins:5,tok:6000,model:"cheap"},{id:"rep",name:"Утринен отчет",short:"Отчети",vol:30,mins:25,tok:30000,model:"mid"}];
+const models=[{id:"cheap",name:"Haiku 5.5",hint:"~0,16 € / 1M",p:0.16},{id:"mid",name:"Sonnet 5.5",hint:"~3,2 € / 1M",p:3.2},{id:"top",name:"Opus 5.5",hint:"~6,5 € / 1M",p:6.5}];
+const S={job:"salon",vol:600,mins:4,rate:12,tok:5000,model:"cheap",fix:0};
+const $=id=>document.getElementById(id);
+const eur=v=>(Math.abs(v)<10?v.toFixed(2):Math.round(v).toLocaleString("bg-BG")).replace(".",",")+" €";
+const num=v=>Math.round(v).toLocaleString("bg-BG");
+const dec=v=>v.toFixed(1).replace(".",",");
+let skin="night",hired=false,ai=0;
+{const t=document.documentElement.dataset.theme;skin=t==="dark"?"night":t==="light"?"register":(matchMedia("(prefers-color-scheme: dark)").matches?"night":"register")}try{const v=localStorage.getItem("ains-skin");if(v==="night"||v==="register")skin=v}catch(_){}
+const copy={night:["AI служители, които работят и нощем","Докато спиш, AI служителят отговаря, подрежда и пише отчети. Колко струва? Виж фиша."],register:["Всеки AI служител идва с касова бележка","Без мъгляви обещания: модел, токени, евро на месец. Сметката е отдолу."],plan:["Разпредели AI служителите в бизнеса си","Рецепция, счетоводство, каса, отчети — кой пост да поеме AI първо и колко струва."]};
+let seed=7;const rnd=()=>(seed=seed*16807%2147483647)/2147483647;
+function night(job,pay){seed=7;let st="",b="",w="";for(let i=0;i<70;i++)st+=`<circle cx="${(rnd()*1200).toFixed(0)}" cy="${(rnd()*260).toFixed(0)}" r="${(rnd()*1.6+.4).toFixed(1)}" fill="#fff" class="${i%3?"":"twinkle"}" style="animation-delay:${(rnd()*3).toFixed(1)}s"/>`;
+let x=0;while(x<1200){const bw=50+rnd()*90,bh=120+rnd()*200;b+=`<rect x="${x.toFixed(0)}" y="${(500-bh).toFixed(0)}" width="${bw.toFixed(0)}" height="${bh.toFixed(0)}" fill="#14204a"/>`;for(let wy=520-bh;wy<480;wy+=22)for(let wx=x+10;wx<x+bw-14;wx+=18)if(rnd()<.3)w+=`<rect x="${wx.toFixed(0)}" y="${wy.toFixed(0)}" width="8" height="10" fill="#ffcf6a" opacity="${(.5+rnd()*.5).toFixed(2)}"/>`;x+=bw+4}
+return `<defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0a1128"/><stop offset="1" stop-color="#22336b"/></linearGradient><radialGradient id="glow"><stop offset="0" stop-color="#ffcf6a" stop-opacity=".55"/><stop offset="1" stop-color="#ffcf6a" stop-opacity="0"/></radialGradient></defs><rect width="1200" height="500" fill="url(#sky)"/>${st}<circle cx="1080" cy="80" r="38" fill="#f5efd8"/><circle cx="1066" cy="72" r="38" fill="#0e1733"/>${b}${w}
+<g transform="translate(760 215)"><ellipse cx="150" cy="200" rx="260" ry="120" fill="url(#glow)"/><rect x="0" y="40" width="300" height="210" fill="#1b2a5c"/><path d="M-14 40 L150 -20 L314 40Z" fill="#26386f"/><rect x="40" y="62" width="220" height="44" rx="6" fill="#0d1630" stroke="#E8B43A" stroke-width="3"/><text x="150" y="92" text-anchor="middle" font-family="IBM Plex Mono,monospace" font-weight="700" font-size="19" fill="#ffd27a">НА СМЯНА</text><rect x="30" y="126" width="240" height="124" fill="#ffcf6a" opacity=".92"/><rect x="118" y="160" width="64" height="64" rx="16" fill="#16223B"/><text x="150" y="203" text-anchor="middle" font-family="IBM Plex Sans,sans-serif" font-weight="700" font-size="30" fill="#fff">AI</text><circle cx="150" cy="150" r="5" fill="#16223B" class="pulse" style="transform-origin:150px 150px"/><line x1="150" y1="155" x2="150" y2="160" stroke="#16223B" stroke-width="3"/><rect x="200" y="200" width="54" height="34" rx="4" fill="#fff"/><text x="227" y="222" text-anchor="middle" font-family="IBM Plex Mono,monospace" font-size="11" font-weight="700" fill="#176b46">${pay}</text><text x="150" y="245" text-anchor="middle" font-family="IBM Plex Sans,sans-serif" font-size="13" font-weight="700" fill="#16223B">${job}</text></g><rect y="492" width="1200" height="8" fill="#0a1128"/>`}
+function register(job,pay){let lines="";["КАСОВА БЕЛЕЖКА","- - - - - - - - - -","На смяна ....... ✓","Сметката ....... ✓","Под контрол .... ✓","Какво се счупи . ✓","- - - - - - - - - -","ОБЩО: реалната цена","На смяна ....... ✓","Сметката ....... ✓"].forEach((t,i)=>lines+=`<text x="0" y="${i*26}" font-family="IBM Plex Mono,monospace" font-size="16" font-weight="${i===0||i===7?700:500}" fill="#16223B">${t}</text>`);
+return `<rect width="1200" height="500" fill="#f6f4ef"/><g fill="#16223B" opacity=".07">${Array.from({length:12},(_,i)=>`<circle cx="${980-i*30}" cy="${120+i*20}" r="${60-i*4}"/>`).join("")}</g>
+<g transform="translate(700 40)"><clipPath id="rc"><rect x="70" y="-40" width="240" height="250"/></clipPath><g clip-path="url(#rc)"><g class="roll"><rect x="80" y="-60" width="220" height="400" fill="#fff" stroke="#ddd8cc"/><g transform="translate(96 -24)">${lines}</g></g></g>
+<path d="M20 210 h340 l30 220 h-400z" fill="#c23b22"/><path d="M20 210 h340 l10 40 h-360z" fill="#a52f19"/><rect x="60" y="180" width="260" height="34" rx="6" fill="#16223B"/><rect x="80" y="270" width="220" height="70" rx="8" fill="#0f2a1e"/><text x="290" y="320" text-anchor="end" font-family="IBM Plex Mono,monospace" font-size="38" font-weight="700" fill="#5df2a3">${pay}</text><text x="92" y="292" font-family="IBM Plex Mono,monospace" font-size="13" fill="#5df2a3">${job}</text>
+${Array.from({length:12},(_,i)=>`<rect x="${70+(i%4)*64}" y="${360+Math.floor(i/4)*24}" width="52" height="18" rx="4" fill="${i===11?"#E8B43A":"#f6f4ef"}"/>`).join("")}<rect x="-20" y="430" width="440" height="24" rx="6" fill="#16223B"/></g>`}
+function plan(job){const rooms=[{id:"salon",x:140,y:70,w:300,h:170,l:"Рецепция"},{id:"inv",x:460,y:70,w:260,h:170,l:"Счетоводство"},{id:"cust",x:140,y:260,w:300,h:180,l:"Каса и чат"},{id:"rep",x:460,y:260,w:260,h:180,l:"Отчети"}];
+const bot=(x,y,on)=>`<g transform="translate(${x} ${y})"><g class="${on?"pulse":""}" style="transform-origin:0 0"><circle r="${on?30:22}" fill="${on?"#ffd84d":"#fff"}" stroke="#fff" stroke-width="3"/><text y="${on?7:6}" text-anchor="middle" font-family="IBM Plex Sans,sans-serif" font-weight="700" font-size="${on?18:14}" fill="#13306f">AI</text></g><line y1="${on?-30:-22}" y2="${on?-42:-32}" stroke="#fff" stroke-width="3"/><circle cy="${on?-46:-35}" r="4" fill="#fff"/></g>`;
+let r=rooms.map(o=>`<rect x="${o.x}" y="${o.y}" width="${o.w}" height="${o.h}" fill="${o.id===job?"rgba(255,216,77,.16)":"rgba(255,255,255,.04)"}" stroke="#fff" stroke-width="${o.id===job?4:2}"/><text x="${o.x+14}" y="${o.y+28}" font-family="IBM Plex Mono,monospace" font-size="16" font-weight="700" fill="#fff">${o.l}</text>${bot(o.x+o.w/2,o.y+o.h/2+18,o.id===job)}`).join("");
+return `<rect width="1200" height="500" fill="#1f4fbf"/><g stroke="rgba(255,255,255,.12)">${Array.from({length:25},(_,i)=>`<line x1="${i*50}" y1="0" x2="${i*50}" y2="500"/>`).join("")}${Array.from({length:11},(_,i)=>`<line x1="0" y1="${i*50}" x2="1200" y2="${i*50}"/>`).join("")}</g><g transform="translate(430 0)"><rect x="120" y="50" width="620" height="410" fill="none" stroke="#fff" stroke-width="6"/>${r}<path d="M290 240 V260 M590 240 V260 M440 155 H460 M440 350 H460" stroke="#ffd84d" stroke-width="4" stroke-dasharray="6 6"/><text x="120" y="490" font-family="IBM Plex Mono,monospace" font-size="14" fill="#d3defa">ПЛАН НА БИЗНЕСА · М 1:50 · AI на смяна: ${jobs.find(j=>j.id===job).short}</text></g>`}
+function art(){const job=jobs.find(j=>j.id===S.job),pay=eur(ai);const svg=$("art");const narrow=innerWidth<=600;const crop={night:"600 0 600 500",register:"640 20 520 480",plan:"530 30 660 480"};svg.setAttribute("viewBox",narrow?crop[skin]:"0 0 1200 500");svg.setAttribute("preserveAspectRatio",narrow?"xMidYMid meet":"xMidYMax slice");svg.innerHTML=skin==="night"?night(job.name,pay):skin==="register"?register(job.name,pay):plan(job.id);$("heroT").textContent=copy[skin][0];$("heroP").textContent=copy[skin][1]}
+$("presets").innerHTML=jobs.map(j=>`<button type="button" data-j="${j.id}" aria-pressed="false">${j.name}</button>`).join("");
+$("models").innerHTML=models.map(m=>`<label><input type="radio" name="m" value="${m.id}"><b>${m.name}</b><small>${m.hint}</small></label>`).join("");
+const bind=["vol","mins","rate","tok","fix"];
+function sync(){bind.forEach(k=>$(k).value=S[k]);document.querySelectorAll("#models input").forEach(i=>i.checked=i.value===S.model);document.querySelectorAll("#presets button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.j===S.job));document.querySelectorAll(".skins button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.s===skin));document.body.dataset.skin=skin}
+function unhire(){hired=false;$("stamp").classList.remove("on");$("hireBtn").textContent="Назначи служителя"}
+function draw(){const job=jobs.find(j=>j.id===S.job),m=models.find(x=>x.id===S.model);ai=S.vol*S.tok/1e6*m.p+S.fix;const hours=S.vol*S.mins/60,man=hours*S.rate,save=man-ai;
+$("volO").textContent=num(S.vol);$("minsO").textContent=S.mins+" мин";$("rateO").textContent=S.rate+" €/ч";$("tokO").textContent=num(S.tok);$("fixO").textContent=eur(S.fix);
+$("sJob").textContent=job.name;$("sVol").textContent=num(S.vol)+" / мес.";$("sModel").textContent=m.name;$("sPay").textContent=eur(ai);$("sVs").textContent="Същата работа ръчно: "+eur(man)+" на месец";
+const mx=Math.max(ai,man,1);$("sBars").innerHTML=`<div class="bar ai"><span>AI служител</span><i style="width:${Math.max(ai/mx*100,1.5)}%"></i><em>${eur(ai)}</em></div><div class="bar"><span>Ръчен труд</span><i style="width:${man/mx*100}%"></i><em>${eur(man)}</em></div>`;
+$("sHours").textContent=dec(hours)+" ч";$("sSave").textContent=save>=0?eur(save):"−"+eur(-save);
+$("sHow").textContent=`${num(S.vol)} × ${num(S.tok)} токена = ${(S.vol*S.tok/1e6).toFixed(2).replace(".",",")} млн. × ${String(m.p).replace(".",",")} € + ${eur(S.fix)} = ${eur(ai)}. Ръчно: ${num(S.vol)} × ${S.mins} мин = ${dec(hours)} ч × ${S.rate} €/ч = ${eur(man)}.`;art()}
+bind.forEach(k=>$(k).addEventListener("input",e=>{S[k]=+e.target.value;unhire();draw()}));
+$("models").addEventListener("change",e=>{S.model=e.target.value;unhire();draw()});
+function preset(id){const j=jobs.find(x=>x.id===id);Object.assign(S,{job:j.id,vol:j.vol,mins:j.mins,tok:j.tok,model:j.model});unhire();sync();draw()}
+$("presets").addEventListener("click",e=>{const b=e.target.closest("button");if(b)preset(b.dataset.j)});
+document.querySelector(".skins").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;skin=b.dataset.s;try{localStorage.setItem("ains-skin",skin)}catch(_){}sync();art()});
+$("hireBtn").addEventListener("click",()=>{if(hired){unhire();return}hired=true;const s=$("stamp");s.classList.remove("on");void s.offsetWidth;s.classList.add("on");$("hireBtn").textContent="Отмени"});
+let zp="M0 0H400V4";for(let x=400;x>0;x-=16)zp+=`L${x-8} 16L${x-16} 4`;$("zigp").setAttribute("d",zp+"Z");
+sync();draw();let wasN=innerWidth<=600;addEventListener("resize",()=>{const n=innerWidth<=600;if(n!==wasN){wasN=n;art()}});
+const goals=[{t:"Намали разходите",j:"rep",v:["Колко струва една AI автоматизация на месец?","Евтин или умен AI? Една задача, две сметки"]},{t:"Отговаряй на клиенти",j:"cust",v:["AI служител, който пита преди да действа","AI на смяна: отговаря от документите на фирмата"]},{t:"Обработвай документи",j:"inv",v:["AI на смяна: нощна обработка на фактури","Научи AI на процесите на фирмата си"]},{t:"Подреди резервациите",j:"salon",v:["AI на смяна: утринен отчет за салона","Как да заключиш AI да пипа само една папка"]}];
+$("goals").innerHTML=goals.map(g=>`<button type="button" class="goal" data-j="${g.j}"><h3>${g.t}</h3><ul>${g.v.map(x=>`<li>${x}</li>`).join("")}</ul><span class="go">Сметни заплатата →</span></button>`).join("");
+$("goals").addEventListener("click",e=>{const b=e.target.closest(".goal");if(!b)return;preset(b.dataset.j);$("kalkulator").scrollIntoView({behavior:"smooth"})});
+const Q=[{q:"Какъв е бизнесът?",o:[["Салон / услуги","salon"],["Магазин","cust"],["Счетоводство / офис","inv"],["Агенция","rep"]]},{q:"Какво ти отнема най-много време?",o:[["Писма и съобщения","cust"],["Документи и фактури","inv"],["Резервации и график","salon"],["Отчети и справки","rep"]]},{q:"Колко пъти на ден?",o:[["Под 5","rep"],["5–30","salon"],["Над 30","cust"]]}];
+const A=[null,null,null];
+function quiz(){let h=Q.map((x,i)=>`<div><div class="q">${i+1}. ${x.q}</div><div class="opts">${x.o.map(([l],k)=>`<button type="button" data-q="${i}" data-k="${k}" aria-pressed="${A[i]===k}">${l}</button>`).join("")}</div></div>`).join("");
+if(A.every(a=>a!==null)){const c={};A.forEach((k,i)=>{const v=Q[i].o[k][1];c[v]=(c[v]||0)+(i===1?2:1)});const best=Object.keys(c).sort((a,b)=>c[b]-c[a])[0];h+=`<div class="answer"><span>Първият ти AI служител:</span><b>${jobs.find(j=>j.id===best).name}</b><a href="#kalkulator" data-best="${best}">Виж заплатата му във фиша →</a></div>`}$("quiz").innerHTML=h}
+$("quiz").addEventListener("click",e=>{const b=e.target.closest("button[data-q]");if(b){A[+b.dataset.q]=+b.dataset.k;quiz();return}const a=e.target.closest("a[data-best]");if(a)preset(a.dataset.best)});quiz();
+const series=[{b:"НА<br>СМЯНА",t:"На смяна",d:"AI служител за конкретна длъжност — назначаване, работа, фиш.",v:["Утринен отчет за салона","Нощна обработка на фактури"]},{b:"€",t:"Сметката",d:"Сравнения на модели и разходи с реални числа.",v:["Колко струва една автоматизация на месец","Евтин или умен AI"]},{b:"ПОД<br>КОНТРОЛ",t:"Под контрол",d:"Права, одобрения, граници.",v:["AI, който пита преди да действа","Заключи AI в една папка"]},{b:"!",t:"Какво се счупи",d:"Честно за провалите.",v:["Автоматизацията ми спря през нощта","Моделът спира след месец"]}];
+$("series").innerHTML=series.map(s=>`<div class="ser"><div class="badge" aria-hidden="true">${s.b}</div><div><h3>${s.t}</h3><p>${s.d}</p><ol>${s.v.map(x=>`<li>${x}</li>`).join("")}</ol></div></div>`).join("");
+const lib=[{t:"Утринен отчет за бизнеса",d:"Всекидневно резюме: насрочено, чакащо, спешно.",p:"Ти си моят асистент за утринен отчет. От данните по-долу направи отчет за днес в 5 реда:\n1) Какво е насрочено и кога\n2) Кой чака отговор от мен\n3) Едно спешно нещо\n4) Едно нещо за отлагане\n5) Числото на деня\nАко липсват данни — „няма данни“, не измисляй.\n\nДанни:\n[постави тук]"},{t:"Проверка преди AI агент",d:"6 въпроса, преди агентът да получи достъп.",p:"Преди да пусна AI агент, провери с мен:\n1) До кои папки/акаунти има достъп — може ли по-малко?\n2) Може ли да трие или изпраща? Иска ли одобрение?\n3) Ако сгреши — откъде възстановявам?\n4) Кой вижда данните?\n5) Колко струва на месец при моя обем?\n6) Как разбирам, че е спрял?\nЗа всеки: отговор + риск (нисък/среден/висок)."},{t:"Сметката на автоматизация",d:"Месечен разход по обем и токени.",p:"Изчисли месечния разход на AI автоматизация:\n- Задачи на месец: [брой]\n- Токени на задача: [брой]\n- Цена за 1 млн. токена: [€]\n- Други разходи: [€]\n- Ръчно: [мин] на задача, [€/ч]\nПокажи сметката ред по ред и разликата."}];
+$("lib").innerHTML=lib.map((c,i)=>`<div class="card"><h3>${c.t}</h3><p>${c.d}</p><pre>${c.p.replace(/&/g,"&amp;").replace(/</g,"&lt;")}</pre><button type="button" data-i="${i}">Копирай</button></div>`).join("");
+$("lib").addEventListener("click",async e=>{const b=e.target.closest("button[data-i]");if(!b)return;try{await navigator.clipboard.writeText(lib[b.dataset.i].p);b.textContent="Копирано"}catch(_){b.textContent="Маркирай и копирай"}setTimeout(()=>b.textContent="Копирай",2500)});
+}
+</script>
+
+</body>
+</html>
