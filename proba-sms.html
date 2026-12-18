@@ -1,0 +1,10 @@
+<!doctype html><html lang="bg"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<title>Проба на SMS бутон</title><style>body{font-family:system-ui,sans-serif;background:#16223B;color:#EEF2F8;margin:0;padding:20px;max-width:520px}
+a{display:block;background:#E8B43A;color:#16223B;font-weight:700;text-decoration:none;padding:16px;border-radius:12px;margin:14px 0;font-size:17px}
+small{display:block;color:#B8C2D6;font-weight:400;font-size:13px;margin-top:4px}</style></head><body>
+<h1>Проба на SMS бутон</h1><p>Натисни бутоните един по един. Ако се отвори SMS приложението с текст — НЕ изпращай, само ми кажи кой номер е проработил. Няма въведен получател.</p>
+<a href="sms:?body=%D0%A2%D0%B5%D1%81%D1%82%201%20%E2%80%94%20%D0%BD%D0%B5%20%D0%B8%D0%B7%D0%BF%D1%80%D0%B0%D1%89%D0%B0%D0%B9">1. sms:?body=<small>стандартна връзка</small></a>
+<a href="smsto:?body=%D0%A2%D0%B5%D1%81%D1%82%202%20%E2%80%94%20%D0%BD%D0%B5%20%D0%B8%D0%B7%D0%BF%D1%80%D0%B0%D1%89%D0%B0%D0%B9">2. smsto:?body=<small>вариант за Android</small></a>
+<a href="intent:#Intent;action=android.intent.action.SENDTO;scheme=smsto;S.sms_body=%D0%A2%D0%B5%D1%81%D1%82%203;end">3. Android intent<small>директно към приложението за SMS</small></a>
+<a href="sms:?&body=%D0%A2%D0%B5%D1%81%D1%82%204%20%E2%80%94%20%D0%BD%D0%B5%20%D0%B8%D0%B7%D0%BF%D1%80%D0%B0%D1%89%D0%B0%D0%B9">4. sms:?&body=<small>вариантът от отчета</small></a>
+</body></html>
