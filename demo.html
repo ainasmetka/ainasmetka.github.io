@@ -1,0 +1,23 @@
+<!doctype html><html lang="bg"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Утринен отчет — демо салон „Ирис“ (измислени данни)</title><meta name="robots" content="noindex"><style>
+body{font-family:system-ui,sans-serif;margin:0;background:#16223B;color:#EEF2F8} main{max-width:560px;margin:0 auto;padding:16px}
+h1{font-size:22px;margin:4px 0} .sub{color:#B8C2D6;font-size:14px} h2{font-size:15px;letter-spacing:.06em;color:#E8B43A;margin:22px 0 8px}
+.kpi{display:flex;gap:10px} .kpi div{flex:1;background:#22304F;border-radius:12px;padding:12px} .kpi b{display:block;font-size:24px}
+ul{padding-left:18px;margin:0} li{margin:6px 0;line-height:1.4} .card{background:#22304F;border-radius:12px;padding:12px;margin:10px 0}
+.to{font-weight:700} .to span{font-weight:400;color:#B8C2D6;font-size:13px} textarea{width:100%;box-sizing:border-box;margin:8px 0;min-height:70px;border-radius:8px;border:1px solid #3A4A6B;background:#16223B;color:#EEF2F8;font:15px system-ui;padding:8px}
+.row{display:flex;gap:8px;align-items:center} .len{flex:1;color:#B8C2D6;font-size:13px} .len.bad{color:#FF8A6B}
+.btn,button{background:#E8B43A;color:#16223B;border:0;border-radius:10px;padding:10px 14px;font-weight:700;text-decoration:none;font-size:15px} button{background:#3A4A6B;color:#EEF2F8}
+.nobtn{font-size:13px;color:#B8C2D6} .card.ok{opacity:.45} .note{font-size:12px;color:#B8C2D6;margin-top:24px}</style></head><body><main>
+<h1>Добро утро! Утринен отчет</h1><div class="sub">Салон „Ирис“ · понеделник, 16.11.2026 · измислени данни</div>
+<h2>ДНЕС НАКРАТКО</h2><div class="kpi"><div><b>14</b>часа в графика</div><div><b>505 €</b>очакван оборот</div></div>
+<p class="sub">Работят: Мария (09:00–17:00), Деси (10:00–18:00), Петя (09:00–15:00)</p>
+<h2>ПРОБЛЕМИ (2)</h2><ul><li><b>Теодора Христова</b> иска 17:00 — не е свободно, предложи 15:45</li><li><b>Неясен отказ</b>: Камелия Иванова — попитай кой от часовете отказва: 09:30, 14:30</li></ul>
+<h2>СВОБОДНИ ЧАСОВЕ</h2><ul><li>Мария: 09:00–11:45</li><li>Мария: 14:00–17:00</li><li>Деси: 10:00–11:00</li><li>Деси: 14:00–14:45</li><li>Петя: 09:00–10:30</li><li>Петя: 12:45–13:45</li></ul>
+<h2>ЗА ИЗПРАЩАНЕ (2)</h2><div class="card" id="c0"><div class="to">Теодора Христова <span>+359 88 000 5126</span></div>
+<textarea id="t0" oninput="upd(0)">Здравейте, Теодора! За 17:00 нямаме свободен час. Предлагаме Ви 15:45. Моля, потвърдете. Салон Ирис</textarea><div class="row"><span class="len" id="l0">99/160</span><a class="btn" href="sms:+359880005126?body=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D0%B5%D0%B9%D1%82%D0%B5%2C%20%D0%A2%D0%B5%D0%BE%D0%B4%D0%BE%D1%80%D0%B0%21%20%D0%97%D0%B0%2017%3A00%20%D0%BD%D1%8F%D0%BC%D0%B0%D0%BC%D0%B5%20%D1%81%D0%B2%D0%BE%D0%B1%D0%BE%D0%B4%D0%B5%D0%BD%20%D1%87%D0%B0%D1%81.%20%D0%9F%D1%80%D0%B5%D0%B4%D0%BB%D0%B0%D0%B3%D0%B0%D0%BC%D0%B5%20%D0%92%D0%B8%2015%3A45.%20%D0%9C%D0%BE%D0%BB%D1%8F%2C%20%D0%BF%D0%BE%D1%82%D0%B2%D1%8A%D1%80%D0%B4%D0%B5%D1%82%D0%B5.%20%D0%A1%D0%B0%D0%BB%D0%BE%D0%BD%20%D0%98%D1%80%D0%B8%D1%81">Изпрати SMS</a>
+<button onclick="done(0)">Готово</button></div></div><div class="card" id="c1"><div class="to">Камелия Иванова <span>+359 88 000 1151</span></div>
+<textarea id="t1" oninput="upd(1)">Здравейте, Камелия! Получихме съобщение за отказ. Моля, уточнете кой час отказвате: 09:30 или 14:30? Салон Ирис</textarea><div class="row"><span class="len" id="l1">111/160</span><a class="btn" href="sms:+359880001151?body=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D0%B5%D0%B9%D1%82%D0%B5%2C%20%D0%9A%D0%B0%D0%BC%D0%B5%D0%BB%D0%B8%D1%8F%21%20%D0%9F%D0%BE%D0%BB%D1%83%D1%87%D0%B8%D1%85%D0%BC%D0%B5%20%D1%81%D1%8A%D0%BE%D0%B1%D1%89%D0%B5%D0%BD%D0%B8%D0%B5%20%D0%B7%D0%B0%20%D0%BE%D1%82%D0%BA%D0%B0%D0%B7.%20%D0%9C%D0%BE%D0%BB%D1%8F%2C%20%D1%83%D1%82%D0%BE%D1%87%D0%BD%D0%B5%D1%82%D0%B5%20%D0%BA%D0%BE%D0%B9%20%D1%87%D0%B0%D1%81%20%D0%BE%D1%82%D0%BA%D0%B0%D0%B7%D0%B2%D0%B0%D1%82%D0%B5%3A%2009%3A30%20%D0%B8%D0%BB%D0%B8%2014%3A30%3F%20%D0%A1%D0%B0%D0%BB%D0%BE%D0%BD%20%D0%98%D1%80%D0%B8%D1%81">Изпрати SMS</a>
+<button onclick="done(1)">Готово</button></div></div>
+<p class="note">Нищо не се изпраща само. Бутонът отваря SMS приложението с текста; изпращаш ти. Провери текста, поправи го при нужда.</p>
+</main><script>function upd(i){var t=document.getElementById('t'+i),l=document.getElementById('l'+i);l.textContent=t.value.length+'/160';l.className='len'+(t.value.length>160?' bad':'');var a=document.querySelector('#c'+i+' a.btn');if(a)a.href=a.href.split('?')[0]+'?body='+encodeURIComponent(t.value)}
+function done(i){document.getElementById('c'+i).classList.toggle('ok')}</script></body></html>

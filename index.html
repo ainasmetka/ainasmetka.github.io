@@ -36,7 +36,7 @@ body::before{content:"";position:fixed;inset:0 0 auto 0;height:env(safe-area-ins
 .cta{background:var(--accent);color:var(--accentink)!important;padding:8px 14px;border-radius:8px;text-decoration:none;font-weight:700;font-size:15px}
 .scene{position:relative;height:clamp(300px,42vw,520px);overflow:hidden;border-bottom:1px solid var(--line)}
 .scene svg{position:absolute;inset:0;width:100%;height:100%}
-.scene .title{position:absolute;left:max(5vw,16px);top:clamp(20px,4vw,48px);max-width:min(560px,86vw);z-index:2}
+.scene .title{position:absolute;left:max(5vw,16px);top:clamp(20px,4vw,48px);max-width:min(620px,86vw);z-index:2}
 .scene .title p{margin:0;font-size:clamp(16px,1.6vw,19px);color:var(--soft);max-width:44ch}
 h1{font-size:clamp(32px,5vw,58px);line-height:1.02;letter-spacing:-.02em;margin:0 0 12px}
 body[data-skin=register] .scene .title{background:rgba(246,244,239,.86);padding:14px 16px;border-radius:12px}
@@ -136,13 +136,90 @@ body[data-skin=night] .stat b .up{color:#5df2a3}
 .dock .d1{background:var(--accent);color:var(--accentink)}.dock .d2{border:1px solid var(--line);color:var(--ink)}
 body.hasdock footer{padding-bottom:84px}}
 @media(prefers-reduced-motion:reduce){.dock{transition:none}}
+
+.pv{background:#E8B43A;color:#16223B;text-align:center;font:600 14px "IBM Plex Sans",sans-serif;padding:8px 12px}
+.facts{margin:10px 0 0;font-size:14px;color:var(--soft)}
+.new{display:inline-block;background:#1F8A5B;color:#fff;font:700 11px "IBM Plex Sans",sans-serif;letter-spacing:.04em;padding:2px 7px;border-radius:999px;vertical-align:middle;margin-left:6px}
+.pick{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:18px}
+.pick a{display:grid;gap:6px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;text-decoration:none;color:var(--ink);transition:transform .15s}
+.pick a:hover,.pick a:focus-visible{transform:translateY(-3px);outline:2px solid var(--accent)}
+.pick b{font-size:18px}.pick span{font-size:14px;color:var(--soft)}
+body[data-skin=plan] .pick a{color:#13306f}
+.demo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,380px);gap:32px;align-items:center}
+.phone{border:10px solid #0b1020;border-radius:34px;overflow:hidden;height:640px;background:#16223B;box-shadow:0 24px 40px -18px rgba(0,0,0,.5)}
+.phone iframe{width:100%;height:100%;border:0;display:block}
+.demo ul{padding-left:20px;margin:12px 0}.demo li{margin:6px 0}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0}
+.chips button{font:500 15px "IBM Plex Sans",sans-serif;padding:9px 14px;min-height:44px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--ink);cursor:pointer}
+.chips button[aria-pressed=true]{background:var(--accent);color:var(--accentink);border-color:var(--accent)}
+.radar{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.vid{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;display:flex;flex-direction:column}
+body[data-skin=plan] .vid{color:#13306f}
+.vid .pic{aspect-ratio:16/9;background:#16223B center/cover;position:relative;display:grid;place-items:center}
+.vid .pic.g{background:linear-gradient(135deg,#16223B,#1F8A5B)}
+.vid .pic.g b{color:#fff;font-size:clamp(20px,3vw,30px);text-align:center;padding:16px;line-height:1.15}
+.vid .tag{position:absolute;left:12px;top:12px;background:rgba(0,0,0,.6);color:#fff;font-size:13px;padding:3px 9px;border-radius:8px}
+.vid .tx{padding:16px 18px;display:grid;gap:6px}
+.vid a.t{font-weight:700;font-size:19px;color:inherit}
+.vid small{color:var(--soft);font-size:14px}
+.game{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px;max-width:760px;display:grid;gap:14px}
+body[data-skin=plan] .game{color:#13306f}
+.game .opts{display:flex;flex-wrap:wrap;gap:8px}
+.game .opts button{font:inherit;font-size:16px;padding:10px 16px;min-height:44px;border-radius:999px;border:1px solid var(--line);background:transparent;color:inherit;cursor:pointer}
+.game .opts button.ok{background:#1F8A5B;color:#fff;border-color:#1F8A5B}.game .opts button.no{background:#c23b22;color:#fff;border-color:#c23b22}
+.game .why{font-size:15px;color:var(--soft);margin:0}
+.game .bar{height:8px;border-radius:99px;background:var(--line);overflow:hidden}.game .bar i{display:block;height:100%;background:var(--accent);transition:width .3s}
+.ask{position:fixed;right:16px;bottom:16px;z-index:30}
+.ask>button{font:700 15px "IBM Plex Sans",sans-serif;background:var(--accent);color:var(--accentink);border:0;border-radius:999px;padding:12px 18px;min-height:48px;box-shadow:0 10px 24px -8px rgba(0,0,0,.45);cursor:pointer}
+.askp{position:absolute;right:0;bottom:60px;width:min(340px,calc(100vw - 32px));background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:16px;padding:16px;box-shadow:0 18px 40px -12px rgba(0,0,0,.5);display:none}
+.askp.on{display:grid;gap:10px}
+body[data-skin=plan] .askp{color:#13306f}
+.askp button{font:inherit;font-size:15px;text-align:left;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:transparent;color:inherit;cursor:pointer;min-height:44px}
+.askp p{margin:0;font-size:15px}
+.fl{display:flex;flex-wrap:wrap;gap:8px 18px}
+@media(max-width:900px){.pick{grid-template-columns:repeat(2,minmax(0,1fr))}.demo,.radar{grid-template-columns:minmax(0,1fr)}.phone{height:560px;max-width:380px;margin:0 auto}}
+@media(max-width:600px){.ask{bottom:84px}}
+
+.side{position:fixed;top:0;left:0;bottom:0;width:236px;z-index:40;background:var(--bg);border-right:1px solid var(--line);padding:18px 14px;display:none;flex-direction:column;gap:4px;overflow-y:auto}
+.side .sb{display:flex;align-items:center;gap:10px;font-weight:700;font-size:18px;color:var(--ink);text-decoration:none;padding:4px 8px 14px}
+.side h4{font-size:12px;font-weight:500;color:var(--soft);margin:14px 10px 4px}
+.side a.it{display:flex;align-items:center;gap:8px;color:var(--ink);text-decoration:none;font-size:15px;padding:9px 10px;border-radius:10px;min-height:40px}
+.side a.it:hover,.side a.it:focus-visible{background:rgba(127,127,127,.12)}
+.side a.it[aria-current=true]{background:var(--accent);color:var(--accentink);font-weight:700}
+.side a.it .new{margin-left:auto}
+.side .sc{margin-top:auto;display:grid;gap:8px;padding-top:14px}
+.side .sc a{text-align:center;text-decoration:none;font-weight:700;font-size:15px;padding:11px;border-radius:10px}
+.side .sc .s1{background:var(--accent);color:var(--accentink)}.side .sc .s2{border:1px solid var(--line);color:var(--ink)}
+.burger{display:none;font:700 20px "IBM Plex Sans",sans-serif;background:transparent;color:var(--ink);border:1px solid var(--line);border-radius:10px;width:44px;height:44px;cursor:pointer}
+.veil{position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:39;display:none}
+@media(min-width:1100px){.side{display:flex}body{padding-left:236px}header .brand{visibility:hidden}}
+@media(max-width:1099px){.burger{display:inline-block}.side.open{display:flex;box-shadow:12px 0 30px -10px rgba(0,0,0,.5)}.veil.open{display:block}}
 @media(max-width:900px){.calc,.find,.contact{grid-template-columns:minmax(0,1fr)}.slip{position:static;order:-1}.lib{grid-template-columns:repeat(2,minmax(0,1fr))}.series{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:600px){.goals,.lib,.models{grid-template-columns:minmax(0,1fr)}.cta{display:none}.scene{height:auto}.scene .title{position:static;max-width:none;padding:20px max(5vw,16px) 8px}body[data-skin=register] .scene .title{background:none;padding:20px max(5vw,16px) 8px;border-radius:0}.scene svg{position:relative;display:block;height:auto;aspect-ratio:1/0.92}}
 </style>
 </head>
 <body>
 
+<nav class="side" id="side" aria-label="Раздели на сайта">
+<a class="sb" href="#top"><svg width="24" height="28" viewBox="0 0 30 34" aria-hidden="true"><path d="M3 4h24v25l-3 4-3-4-3 4-3-4-3 4-3-4-3 4-3-4z" fill="#1F8A5B"/><text x="15" y="21" text-anchor="middle" font-family="IBM Plex Sans,sans-serif" font-weight="700" font-size="11" fill="#fff">AI</text></svg>AI на сметка</a>
+<a class="it" href="#nachalo" data-s="nachalo">Начало</a>
+<a class="it" href="#izbor" data-s="izbor">Какво искаш? <span class="new">НОВО</span></a>
+<h4>Инструменти</h4>
+<a class="it" href="#kalkulator" data-s="kalkulator">Калкулатор</a>
+<a class="it" href="#demo" data-s="demo">Демо на живо <span class="new">НОВО</span></a>
+<a class="it" href="#celi" data-s="celi">Намери AI служител</a>
+<h4>Съдържание</h4>
+<a class="it" href="#radar" data-s="radar">Радар <span class="new">НОВО</span></a>
+<a class="it" href="#rubriki" data-s="rubriki">Рубрики</a>
+<a class="it" href="#shabloni" data-s="shabloni">Безплатни шаблони</a>
+<a class="it" href="#igra" data-s="igra">Човек или AI <span class="new">НОВО</span></a>
+<h4>Връзка</h4>
+<a class="it" href="#zapitvane" data-s="zapitvane">Запитване</a>
+<div class="sc"><a class="s1" href="https://www.youtube.com/@ainasmetka?sub_confirmation=1" target="_blank" rel="noopener">Абонирай се</a><a class="s2" href="https://forms.gle/DWXSZbPYCDaDiU8M8" target="_blank" rel="noopener">Запитване</a></div>
+</nav>
+<div class="veil" id="veil"></div>
 <header class="band"><div class="wrap nav">
+<button type="button" class="burger" id="burger" aria-label="Раздели" aria-expanded="false" aria-controls="side">☰</button>
 <a class="brand" href="#top"><svg width="28" height="32" viewBox="0 0 30 34" aria-hidden="true"><rect x="7" y="0" width="3" height="4" fill="#E8B43A"/><rect x="13.5" y="0" width="3" height="4" fill="#E8B43A"/><rect x="20" y="0" width="3" height="4" fill="#E8B43A"/><path d="M3 4h24v25l-3 4-3-4-3 4-3-4-3 4-3-4-3 4-3-4z" fill="#1F8A5B"/><text x="15" y="21" text-anchor="middle" font-family="IBM Plex Sans,sans-serif" font-weight="700" font-size="11" fill="#fff">AI</text></svg>AI на сметка</a>
 <div class="skins" role="group" aria-label="Тема на сайта">
 <button type="button" data-s="register">Касов апарат</button><button type="button" data-s="night">Нощна смяна</button>
@@ -151,7 +228,7 @@ body.hasdock footer{padding-bottom:84px}}
 </div></header>
 
 <main id="top">
-<section class="scene" aria-label="Илюстрация">
+<section class="scene" id="nachalo" aria-label="Илюстрация">
 <div class="title"><h1 id="heroT"></h1><p id="heroP"></p>
 <div class="hook" id="hook" aria-label="Резултати от теста във видео 02">
 <div class="stat"><b><span data-c="4">4</span>/10</b><small>човек, за 21 минути</small></div>
@@ -162,6 +239,17 @@ body.hasdock footer{padding-bottom:84px}}
 </div>
 <svg id="art" role="img" aria-label="Илюстрация на AI служител на работа"></svg>
 </section>
+
+
+<section class="band" id="izbor"><div class="wrap">
+<p class="facts" style="margin:0 0 14px">2 видеа · 60 измерени отговора на клиенти · 20 тестови дни с демо салон · ново видео: 20.12 <span class="new">НОВО</span></p>
+<h2>Какво искаш да направиш? <span class="new">НОВО</span></h2>
+<div class="pick">
+<a href="#celi"><b>Да спестя време</b><span>Три въпроса — кой AI служител ти трябва първи</span></a>
+<a href="#kalkulator" data-pre="cust"><b>Да отговарям на клиенти</b><span>Колко струва AI, който отговаря вместо теб</span></a>
+<a href="#kalkulator"><b>Да видя колко струва</b><span>Фишът за заплата — модел, токени, евро</span></a>
+<a href="#demo"><b>Да видя пример на живо</b><span>Утринен отчет на салон, направен от AI</span></a>
+</div></div></section>
 
 <section class="band" id="kalkulator"><div class="wrap calc">
 <form class="inputs" id="f" aria-label="Параметри на AI служителя">
@@ -196,10 +284,30 @@ body.hasdock footer{padding-bottom:84px}}
 </div>
 </div></section>
 
+
+<section class="band" id="demo"><div class="wrap demo">
+<div><h2>Виж AI служител на живо <span class="new">НОВО</span></h2>
+<p class="lead">Така изглежда утринният отчет, който AI служителят праща на собственичката на салон в 7:00.</p>
+<ul><li>Кодът проверява графика: застъпвания, отпуски, свободни часове.</li><li>AI чете съобщенията от вечерта и пише чернови на SMS.</li><li>Нищо не се изпраща само — човекът преглежда и натиска.</li><li>Когато е неясно, пита: виж черновата до Камелия.</li></ul>
+<p class="note">Салонът „Ирис“ и всички имена и номера са измислени — това е репетиция преди истински клиент.</p></div>
+<div class="phone"><iframe src="demo.html" title="Утринен отчет — демо салон"></iframe></div>
+</div></section>
+
 <section class="band" id="celi"><div class="wrap">
 <h2>Намери своя AI служител</h2>
 <p class="lead">Три въпроса — или избери цел директно.</p>
 <div class="find"><div class="quiz" id="quiz"></div><div class="goals" id="goals"></div></div>
+</div></section>
+
+
+<section class="band" id="radar"><div class="wrap">
+<h2>Радар: видеата и експериментите <span class="new">НОВО</span></h2>
+<div class="chips" id="chips"><button type="button" data-r="all" aria-pressed="true">Всички</button><button type="button" data-r="smyana" aria-pressed="false">На смяна</button><button type="button" data-r="smetka" aria-pressed="false">Сметката</button><button type="button" data-r="kontrol" aria-pressed="false">Под контрол</button><button type="button" data-r="schupi" aria-pressed="false">Какво се счупи</button></div>
+<div class="radar" id="radarL">
+<article class="vid" data-r="smyana"><div class="pic" style="background-image:url(v02.jpg)"><span class="tag">На смяна</span></div><div class="tx"><a class="t" href="https://youtu.be/aPqfH0OqE5o">Евтиният AI сбърка. Едно копче го оправи (9 цента на месец)</a><small>20.12.2026, 19:30 · 4:59 мин <span class="new">НОВО</span></small></div></article>
+<article class="vid" data-r="smetka"><div class="pic g"><b>Един AI служител, три заплати</b><span class="tag">Сметката</span></div><div class="tx"><a class="t" href="https://youtu.be/SsNuV7nA7W8">Един AI служител, три заплати</a><small>Haiku, Sonnet и Opus на едни и същи 20 запитвания</small></div></article>
+</div>
+<p class="note" id="radarE" hidden>Още няма видео в тази рубрика — абонирай се, за да не го пропуснеш.</p>
 </div></section>
 
 <section class="band" id="rubriki"><div class="wrap">
@@ -214,13 +322,21 @@ body.hasdock footer{padding-bottom:84px}}
 <div class="lib" id="lib"></div>
 </div></section>
 
+
+<section class="band" id="igra"><div class="wrap">
+<h2>Игра: Човек или AI? <span class="new">НОВО</span></h2>
+<p class="lead">Четири въпроса от истинския тест във видео 02. Познай резултатите.</p>
+<div class="game" id="game" aria-live="polite"></div>
+</div></section>
+
 <section class="band" id="zapitvane"><div class="wrap contact" style="padding-top:28px">
 <div><h2>Искаш същото в твоя бизнес?</h2><p class="lead">Опиши задачата — отговарям с оценка на заплатата на AI служителя.</p></div>
 <div><a class="btn" href="https://forms.gle/DWXSZbPYCDaDiU8M8" target="_blank" rel="noopener">Изпрати запитване</a><p class="note">Формата е в Google Forms; имейл адресът ми не е публичен.</p></div>
 </div></section>
 </main>
 <nav class="dock" id="dock" aria-label="Бързи действия"><a class="d1" href="https://www.youtube.com/@ainasmetka?sub_confirmation=1" target="_blank" rel="noopener">Абонирай се</a><a class="d2" href="https://forms.gle/DWXSZbPYCDaDiU8M8" target="_blank" rel="noopener">Запитване</a></nav>
-<footer class="band"><div class="wrap"><span>AI на сметка — AI служители за малкия бизнес, с реалната им цена</span><span>Гласът е на автора, монтажът е с помощта на AI; всяка автоматизация е изградена и тествана от автора.</span></div></footer>
+<footer class="band"><div class="wrap"><span>AI на сметка — AI служители за малкия бизнес, с реалната им цена</span><span class="fl"><a href="https://www.youtube.com/@ainasmetka">YouTube</a><a href="#kalkulator">Калкулатор</a><a href="#demo">Демо</a><a href="#shabloni">Шаблони</a><a href="https://forms.gle/DWXSZbPYCDaDiU8M8" target="_blank" rel="noopener">Запитване</a></span><span>Гласът е на автора, монтажът е с помощта на AI; всяка автоматизация е изградена и тествана от автора.</span></div></footer>
+<div class="ask" id="ask"><div class="askp" id="askp" role="dialog" aria-label="Питай ме"><p><b>Питай ме</b> — кратки отговори:</p><div id="askq"></div><p id="aska"></p></div><button type="button" id="askb" aria-expanded="false" aria-controls="askp">Питай ме</button></div>
 
 <script>
 {
@@ -289,6 +405,25 @@ if(!still&&els.length){els.forEach(el=>el.textContent=el.dataset.from||0);const 
 
 {const d=document.getElementById("dock"),hero=document.querySelector(".scene"),end=document.getElementById("zapitvane");if(d&&hero&&end){document.body.classList.add("hasdock");let pastHero=false,atEnd=false;const upd=()=>d.classList.toggle("on",pastHero&&!atEnd);
 new IntersectionObserver(es=>{pastHero=!es[0].isIntersecting;upd()}).observe(hero);new IntersectionObserver(es=>{atEnd=es[0].isIntersecting;upd()}).observe(end)}}
+
+{document.querySelectorAll('#izbor a[data-pre]').forEach(a=>a.addEventListener('click',()=>{const b=document.querySelector('#presets button[data-j='+a.dataset.pre+']');if(b)b.click()}));
+const ch=document.getElementById('chips');ch.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;ch.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));let n=0;document.querySelectorAll('#radarL .vid').forEach(v=>{const on=b.dataset.r==='all'||v.dataset.r===b.dataset.r;v.hidden=!on;if(on)n++});document.getElementById('radarE').hidden=n>0});
+const G=[{q:'Кой сгреши часа на клиентката Яна (написа „ела в 12:00“, когато там има друг час)?',o:['Евтиният AI','Човекът','И двамата'],a:2,w:'И двамата. Евтиният AI без „мислене“ и човекът на бързо написаха SMS за зает час.'},{q:'Колко точки от 10 взе човекът, който направи отчета на ръка?',o:['4','7','9'],a:0,w:'4 от 10, за 21 минути. Пропусна застъпване и сгреши оборота.'},{q:'Колко струва на месец евтиният модел с включено „мислене“?',o:['9 цента','2 евро','129 евро'],a:0,w:'Около 9 цента на месец (30 отчета). Ръчният труд за същото е около 129 € на месец.'},{q:'Кой от моделите стигна 10/10 най-бързо?',o:['Opus','Sonnet','Haiku'],a:0,w:'Opus — 36 секунди. Sonnet също взе 10/10, за 49 секунди.'}];
+let gi=0,gs=0;const gm=document.getElementById('game');
+function gd(){if(gi>=G.length){gm.innerHTML='<b style="font-size:22px">Позна '+gs+' от '+G.length+'</b><p class="why">Цялото сравнение — с цените и грешките — е във видео 02.</p><div class="opts"><a class="btn" href="https://www.youtube.com/@ainasmetka?sub_confirmation=1" target="_blank" rel="noopener">Абонирай се</a><button type="button" id="gr">Пак</button></div>';document.getElementById('gr').onclick=()=>{gi=0;gs=0;gd()};return}
+const x=G[gi];gm.innerHTML='<div class="bar"><i style="width:'+(gi/G.length*100)+'%"></i></div><b>'+(gi+1)+'. '+x.q+'</b><div class="opts">'+x.o.map((o,k)=>'<button type="button" data-k="'+k+'">'+o+'</button>').join('')+'</div><p class="why" id="gw"></p>'}
+gm.addEventListener('click',e=>{const b=e.target.closest('button[data-k]');if(!b||gm.dataset.lock)return;const x=G[gi],k=+b.dataset.k;gm.dataset.lock=1;b.classList.add(k===x.a?'ok':'no');gm.querySelector('[data-k="'+x.a+'"]').classList.add('ok');if(k===x.a)gs++;document.getElementById('gw').textContent=x.w;setTimeout(()=>{delete gm.dataset.lock;gi++;gd()},2200)});gd();
+const Q=[['Колко струва AI служител?','Зависи от обема и модела. При 600 задачи на месец с Haiku излиза под 1 € на месец — пробвай калкулатора отгоре.'],['Безопасно ли е?','AI служителят само предлага: пише чернови, а човек ги одобрява. Не изпраща, не трие и не плаща сам.'],['Как да започна?','Опиши задачата във формата за запитване — отговарям с оценка на заплатата на AI служителя.'],['Кога излиза ново видео?','Всяка седмица. Следващото е на 20.12 в 19:30 в @ainasmetka.']];
+const ab=document.getElementById('askb'),ap=document.getElementById('askp');document.getElementById('askq').innerHTML=Q.map((q,i)=>'<button type="button" data-i="'+i+'">'+q[0]+'</button>').join('');
+ab.addEventListener('click',()=>{const on=!ap.classList.contains('on');ap.classList.toggle('on',on);ab.setAttribute('aria-expanded',on)});
+ap.addEventListener('click',e=>{const b=e.target.closest('button[data-i]');if(b)document.getElementById('aska').textContent=Q[b.dataset.i][1]});}
+
+{const side=document.getElementById('side'),veil=document.getElementById('veil'),bu=document.getElementById('burger');
+const tg=on=>{side.classList.toggle('open',on);veil.classList.toggle('open',on);bu.setAttribute('aria-expanded',on)};
+bu.addEventListener('click',()=>tg(!side.classList.contains('open')));veil.addEventListener('click',()=>tg(false));
+side.addEventListener('click',e=>{if(e.target.closest('a'))tg(false)});addEventListener('keydown',e=>{if(e.key==='Escape')tg(false)});
+const links=[...side.querySelectorAll('a.it')],secs=links.map(a=>document.getElementById(a.dataset.s)).filter(Boolean);
+const so=new IntersectionObserver(es=>{es.forEach(x=>{if(x.isIntersecting){links.forEach(a=>a.setAttribute('aria-current',a.dataset.s===x.target.id))}})},{rootMargin:'-45% 0px -50% 0px'});secs.forEach(x=>so.observe(x))}
 </script>
 
 </body>
