@@ -117,7 +117,19 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-betw
 @keyframes pu{50%{transform:scale(1.15)}}
 .roll{animation:roll 6s linear infinite}
 @keyframes roll{to{transform:translateY(-40px)}}
-@media(prefers-reduced-motion:reduce){.twinkle,.pulse,.roll,.stamp.on{animation:none}.stamp.on{opacity:.9}}
+.hook{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.stat{background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:12px;padding:8px 12px;display:grid;gap:0;min-width:0}
+body[data-skin=register] .stat{background:#fff}
+.stat b{font:700 clamp(20px,2.2vw,26px)/1.1 "IBM Plex Mono",monospace;letter-spacing:-.02em;white-space:nowrap}
+.stat b .up{color:#1F8A5B}
+body[data-skin=night] .stat b .up{color:#5df2a3}
+.stat small{font-size:13px;color:var(--soft);line-height:1.3}
+.hookcta{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;margin-top:12px}
+.hookcta a.btn{padding:10px 16px;font-size:15px}
+.hookcta span{font-size:13px;color:var(--soft)}
+.stat.pop{animation:pop .5s ease-out}
+@keyframes pop{0%{transform:scale(.92);opacity:.4}100%{transform:scale(1);opacity:1}}
+@media(prefers-reduced-motion:reduce){.twinkle,.pulse,.roll,.stamp.on,.stat.pop{animation:none}.stamp.on{opacity:.9}}
 @media(max-width:900px){.calc,.find,.contact{grid-template-columns:minmax(0,1fr)}.slip{position:static;order:-1}.lib{grid-template-columns:repeat(2,minmax(0,1fr))}.series{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:600px){.goals,.lib,.models{grid-template-columns:minmax(0,1fr)}.cta{display:none}.scene{height:auto}.scene .title{position:static;max-width:none;padding:20px max(5vw,16px) 8px}body[data-skin=register] .scene .title{background:none;padding:20px max(5vw,16px) 8px;border-radius:0}.scene svg{position:relative;display:block;height:auto;aspect-ratio:1/0.92}}
 </style>
@@ -134,7 +146,14 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-betw
 
 <main id="top">
 <section class="scene" aria-label="Илюстрация">
-<div class="title"><h1 id="heroT"></h1><p id="heroP"></p></div>
+<div class="title"><h1 id="heroT"></h1><p id="heroP"></p>
+<div class="hook" id="hook" aria-label="Резултати от теста във видео 02">
+<div class="stat"><b><span data-c="4">4</span>/10</b><small>човек, за 21 минути</small></div>
+<div class="stat"><b><span data-c="5">5</span> → <span class="up" data-c="9" data-from="5">9</span>/10</b><small>евтиният AI, с едно копче</small></div>
+<div class="stat"><b><span data-c="9">9</span> ¢</b><small>на месец за същия отчет</small></div>
+</div>
+<div class="hookcta"><a class="btn" href="https://www.youtube.com/@ainasmetka?sub_confirmation=1" target="_blank" rel="noopener">Абонирай се за канала</a><span>Видеото с теста излиза в неделя, 20.12, в 19:30</span></div>
+</div>
 <svg id="art" role="img" aria-label="Илюстрация на AI служител на работа"></svg>
 </section>
 
@@ -256,6 +275,10 @@ const lib=[{t:"Утринен отчет за бизнеса",d:"Всекидн�
 $("lib").innerHTML=lib.map((c,i)=>`<div class="card"><h3>${c.t}</h3><p>${c.d}</p><pre>${c.p.replace(/&/g,"&amp;").replace(/</g,"&lt;")}</pre><button type="button" data-i="${i}">Копирай</button></div>`).join("");
 $("lib").addEventListener("click",async e=>{const b=e.target.closest("button[data-i]");if(!b)return;try{await navigator.clipboard.writeText(lib[b.dataset.i].p);b.textContent="Копирано"}catch(_){b.textContent="Маркирай и копирай"}setTimeout(()=>b.textContent="Копирай",2500)});
 }
+{const els=[...document.querySelectorAll("#hook [data-c]")],still=matchMedia("(prefers-reduced-motion: reduce)").matches;
+function run(){els.forEach((el,i)=>{const to=+el.dataset.c,from=el.dataset.from?+el.dataset.from:0,d=900+i*150,t0=performance.now();el.closest(".stat").classList.add("pop");
+(function f(t){const k=Math.min(1,(t-t0)/d),e=1-Math.pow(1-k,3);el.textContent=Math.round(from+(to-from)*e);if(k<1)requestAnimationFrame(f)})(t0)})}
+if(!still&&els.length){els.forEach(el=>el.textContent=el.dataset.from||0);const io=new IntersectionObserver(es=>{if(es.some(x=>x.isIntersecting)){io.disconnect();setTimeout(run,250)}});io.observe(document.getElementById("hook"))}}
 </script>
 
 </body>
