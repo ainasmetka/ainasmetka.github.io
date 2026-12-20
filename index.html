@@ -194,6 +194,15 @@ body[data-skin=plan] .askp{color:#13306f}
 .veil{position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:39;display:none}
 @media(min-width:1100px){.side{display:flex}body{padding-left:236px}header .brand{visibility:hidden}}
 @media(max-width:1099px){.burger{display:inline-block}.side.open{display:flex;box-shadow:12px 0 30px -10px rgba(0,0,0,.5)}.veil.open{display:block}}
+.ladder{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:20px;counter-reset:st}
+.step{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;display:flex;flex-direction:column;gap:10px;position:relative}
+body[data-skin=plan] .step{color:#13306f;--soft:#4a5d8a}
+.step .lv{font-size:13px;font-weight:700;color:var(--soft)}
+.step h3{margin:0}.step ul{margin:0;padding-left:18px;font-size:15px}
+.step a.go2{margin-top:auto;align-self:flex-start;font-weight:700;text-decoration:none;padding:10px 14px;border-radius:10px;border:1px solid var(--line);color:inherit;min-height:44px}
+.step.top{border-color:var(--accent);box-shadow:0 0 0 2px var(--accent) inset}
+.step.top a.go2{background:var(--accent);color:var(--accentink);border-color:var(--accent)}
+@media(max-width:900px){.ladder{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:900px){.calc,.find,.contact{grid-template-columns:minmax(0,1fr)}.slip{position:static;order:-1}.lib{grid-template-columns:repeat(2,minmax(0,1fr))}.series{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:600px){.goals,.lib,.models{grid-template-columns:minmax(0,1fr)}.cta{display:none}.scene{height:auto}.scene .title{position:static;max-width:none;padding:20px max(5vw,16px) 8px}body[data-skin=register] .scene .title{background:none;padding:20px max(5vw,16px) 8px;border-radius:0}.scene svg{position:relative;display:block;height:auto;aspect-ratio:1/0.92}}
 </style>
@@ -214,6 +223,7 @@ body[data-skin=plan] .askp{color:#13306f}
 <a class="it" href="#shabloni" data-s="shabloni">Безплатни шаблони</a>
 <a class="it" href="#igra" data-s="igra">Човек или AI <span class="new">НОВО</span></a>
 <h4>Връзка</h4>
+<a class="it" href="#start" data-s="start">Как да започнеш <span class="new">НОВО</span></a>
 <a class="it" href="#zapitvane" data-s="zapitvane">Запитване</a>
 <div class="sc"><a class="s1" href="https://www.youtube.com/@ainasmetka?sub_confirmation=1" target="_blank" rel="noopener">Абонирай се</a><a class="s2" href="https://forms.gle/DWXSZbPYCDaDiU8M8" target="_blank" rel="noopener">Запитване</a></div>
 </nav>
@@ -328,6 +338,15 @@ body[data-skin=plan] .askp{color:#13306f}
 <p class="lead">Четири въпроса от истинския тест във видео 02. Познай резултатите.</p>
 <div class="game" id="game" aria-live="polite"></div>
 </div></section>
+
+<section class="band" id="start"><div class="wrap">
+<h2>Как да започнеш <span class="new">НОВО</span></h2>
+<p class="lead">Три стъпки — първите две са безплатни.</p>
+<div class="ladder">
+<div class="step"><span class="lv">Стъпка 1 · безплатно</span><h3>Пробвай сам</h3><ul><li>Сметни заплатата на AI служител</li><li>Виж демото на утринен отчет</li><li>Копирай шаблон за своя бизнес</li></ul><a class="go2" href="#kalkulator">Към калкулатора</a></div>
+<div class="step"><span class="lv">Стъпка 2 · безплатно</span><h3>Гледай как се прави</h3><ul><li>Всяка седмица — едно видео</li><li>Реални числа, реални грешки</li><li>Шаблоните от видеата — тук, на сайта</li></ul><a class="go2" href="https://www.youtube.com/@ainasmetka?sub_confirmation=1" target="_blank" rel="noopener">Абонирай се</a></div>
+<div class="step top"><span class="lv">Стъпка 3 · по запитване</span><h3>AI служител за твоя бизнес</h3><ul><li>Опишеш задачата</li><li>Получаваш оценка на заплатата му</li><li>Изграждаме го и го тестваме преди старт</li></ul><a class="go2" href="https://forms.gle/DWXSZbPYCDaDiU8M8" target="_blank" rel="noopener">Изпрати запитване</a></div>
+</div></div></section>
 
 <section class="band" id="zapitvane"><div class="wrap contact" style="padding-top:28px">
 <div><h2>Искаш същото в твоя бизнес?</h2><p class="lead">Опиши задачата — отговарям с оценка на заплатата на AI служителя.</p></div>
