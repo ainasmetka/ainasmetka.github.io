@@ -203,6 +203,13 @@ body[data-skin=plan] .step{color:#13306f;--soft:#4a5d8a}
 .step.top{border-color:var(--accent);box-shadow:0 0 0 2px var(--accent) inset}
 .step.top a.go2{background:var(--accent);color:var(--accentink);border-color:var(--accent)}
 @media(max-width:900px){.ladder{grid-template-columns:minmax(0,1fr)}}
+.arts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:20px}
+.art{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;display:flex;flex-direction:column;gap:8px;text-decoration:none;color:var(--ink);transition:transform .15s}
+.art:hover,.art:focus-visible{transform:translateY(-3px);outline:2px solid var(--accent)}
+body[data-skin=plan] .art{color:#13306f;--soft:#4a5d8a}
+.art small{color:var(--soft);font-size:13px}.art b{font-size:19px;line-height:1.25}.art span{color:var(--soft);font-size:15px}
+.art.soon{opacity:.6;border-style:dashed}
+@media(max-width:900px){.arts{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:900px){.calc,.find,.contact{grid-template-columns:minmax(0,1fr)}.slip{position:static;order:-1}.lib{grid-template-columns:repeat(2,minmax(0,1fr))}.series{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:600px){.goals,.lib,.models{grid-template-columns:minmax(0,1fr)}.cta{display:none}.scene{height:auto}.scene .title{position:static;max-width:none;padding:20px max(5vw,16px) 8px}body[data-skin=register] .scene .title{background:none;padding:20px max(5vw,16px) 8px;border-radius:0}.scene svg{position:relative;display:block;height:auto;aspect-ratio:1/0.92}}
 </style>
@@ -219,6 +226,7 @@ body[data-skin=plan] .step{color:#13306f;--soft:#4a5d8a}
 <a class="it" href="#celi" data-s="celi">Намери AI служител</a>
 <h4>Съдържание</h4>
 <a class="it" href="#radar" data-s="radar">Радар <span class="new">НОВО</span></a>
+<a class="it" href="#statii" data-s="statii">Новото на сайта <span class="new">НОВО</span></a>
 <a class="it" href="#rubriki" data-s="rubriki">Рубрики</a>
 <a class="it" href="#shabloni" data-s="shabloni">Безплатни шаблони</a>
 <a class="it" href="#igra" data-s="igra">Човек или AI <span class="new">НОВО</span></a>
@@ -318,6 +326,13 @@ body[data-skin=plan] .step{color:#13306f;--soft:#4a5d8a}
 <article class="vid" data-r="smetka"><div class="pic g"><b>Един AI служител, три заплати</b><span class="tag">Сметката</span></div><div class="tx"><a class="t" href="https://youtu.be/SsNuV7nA7W8">Един AI служител, три заплати</a><small>Haiku, Sonnet и Opus на едни и същи 20 запитвания</small></div></article>
 </div>
 <p class="note" id="radarE" hidden>Още няма видео в тази рубрика — абонирай се, за да не го пропуснеш.</p>
+</div></section>
+
+<section class="band" id="statii"><div class="wrap">
+<h2>Новото на сайта <span class="new">НОВО</span></h2>
+<p class="lead">Всеки ден сайтът получава нова функция — и кратка статия какво е, защо ти помага и как да я пробваш. Понякога — и един практичен въпрос за AI за 5 минути.</p>
+<div class="arts"><!--STATII--><a class="art" href="statii/2026-12-20-kak-da-zapochnesh.html"><small>Нова функция · 20 декември 2026</small><b>Ново: „Как да започнеш“ — три стъпки до твоя AI служител</b><span>Пътят от „пробвам сам“ до „искам го за моя бизнес“ вече е на една страница.</span></a><a class="art" href="statii/01-evtin-ili-skap-model.html"><small>Въпрос · 20 декември 2026</small><b>Евтин или скъп модел за отговори на клиенти?</b><span>Започни с най-евтиния: и трите спазиха всички правила, а евтиният е до 40 пъти по-евтин.</span></a><a class="art" href="statii/2026-12-19-shabloni-po-biznesi.html"><small>Нова функция · 19 декември 2026</small><b>Ново: готови шаблони за салон, автосервиз и магазин</b><span>Три нови текста, които копираш, сменяш детайлите и ползваш веднага.</span></a><a class="art" href="statii/2026-12-19-menyu-radar-pomoshtnik.html"><small>Нова функция · 19 декември 2026</small><b>Ново: меню с раздели, „Радар“ и помощник „Питай ме“</b><span>По-лесно намираш това, което ти трябва — на компютър и на телефон.</span></a><a class="art" href="statii/2026-12-19-igra-chovek-ili-ai.html"><small>Нова функция · 19 декември 2026</small><b>Ново: игра „Човек или AI?“</b><span>Четири въпроса от истинския тест във видео 02. Познай резултатите.</span></a><a class="art" href="statii/2026-12-19-chislata-na-parvia-ekran.html"><small>Нова функция · 19 декември 2026</small><b>Ново: резултатите от теста още на първия екран</b><span>4/10 за човека, 5 → 9/10 за евтиния AI с едно копче, 9 цента на месец.</span></a><!--/STATII--></div>
+<p style="margin-top:16px"><a href="statii/index.html">Всички статии →</a></p>
 </div></section>
 
 <section class="band" id="rubriki"><div class="wrap">
