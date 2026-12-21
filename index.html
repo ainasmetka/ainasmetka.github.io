@@ -127,6 +127,7 @@ body[data-skin=night] .stat b .up{color:#5df2a3}
 .hookcta{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;margin-top:12px}
 .hookcta a.btn{padding:10px 16px;font-size:15px}
 .hookcta span{font-size:13px;color:var(--soft)}
+.hookcta a.sub{font-weight:700;font-size:15px;color:var(--ink);text-decoration:none;padding:9px 14px;border:1px solid var(--line);border-radius:10px;min-height:44px;display:inline-flex;align-items:center}
 .stat.pop{animation:pop .5s ease-out}
 @keyframes pop{0%{transform:scale(.92);opacity:.4}100%{transform:scale(1);opacity:1}}
 @media(prefers-reduced-motion:reduce){.twinkle,.pulse,.roll,.stamp.on,.stat.pop{animation:none}.stamp.on{opacity:.9}}
@@ -158,6 +159,7 @@ body[data-skin=plan] .vid{color:#13306f}
 .vid .pic{aspect-ratio:16/9;background:#16223B center/cover;position:relative;display:grid;place-items:center}
 .vid .pic.g{background:linear-gradient(135deg,#16223B,#1F8A5B)}
 .vid .pic.g b{color:#fff;font-size:clamp(20px,3vw,30px);text-align:center;padding:16px;line-height:1.15}
+.vid .play{width:64px;height:64px;border-radius:50%;background:rgba(194,59,34,.92);color:#fff;display:grid;place-items:center;font-size:26px;padding-left:5px}
 .vid .tag{position:absolute;left:12px;top:12px;background:rgba(0,0,0,.6);color:#fff;font-size:13px;padding:3px 9px;border-radius:8px}
 .vid .tx{padding:16px 18px;display:grid;gap:6px}
 .vid a.t{font-weight:700;font-size:19px;color:inherit}
@@ -253,14 +255,14 @@ body[data-skin=plan] .art{color:#13306f;--soft:#4a5d8a}
 <div class="stat"><b><span data-c="5">5</span> → <span class="up" data-c="9" data-from="5">9</span>/10</b><small>евтиният AI, с едно копче</small></div>
 <div class="stat"><b><span data-c="9">9</span> ¢</b><small>на месец за същия отчет</small></div>
 </div>
-<div class="hookcta"><a class="btn" href="https://www.youtube.com/@ainasmetka?sub_confirmation=1" target="_blank" rel="noopener">Абонирай се за канала</a><span>Видеото с теста излиза в неделя, 20.12, в 19:30</span></div>
+<div class="hookcta"><a class="btn" href="https://youtu.be/aPqfH0OqE5o" target="_blank" rel="noopener">▶ Гледай теста (4:59)</a><a class="sub" href="https://www.youtube.com/@ainasmetka?sub_confirmation=1" target="_blank" rel="noopener">Абонирай се</a><span>Ново видео: 20.12.2026</span></div>
 </div>
 <svg id="art" role="img" aria-label="Илюстрация на AI служител на работа"></svg>
 </section>
 
 
 <section class="band" id="izbor"><div class="wrap">
-<p class="facts" style="margin:0 0 14px">2 видеа · 60 измерени отговора на клиенти · 20 тестови дни с демо салон · ново видео: 20.12 <span class="new">НОВО</span></p>
+<p class="facts" style="margin:0 0 14px">2 видеа · 60 измерени отговора на клиенти · 20 тестови дни с демо салон · последно видео: 20.12 <span class="new">НОВО</span></p>
 <h2>Какво искаш да направиш? <span class="new">НОВО</span></h2>
 <div class="pick">
 <a href="#celi"><b>Да спестя време</b><span>Три въпроса — кой AI служител ти трябва първи</span></a>
@@ -322,7 +324,7 @@ body[data-skin=plan] .art{color:#13306f;--soft:#4a5d8a}
 <h2>Радар: видеата и експериментите <span class="new">НОВО</span></h2>
 <div class="chips" id="chips"><button type="button" data-r="all" aria-pressed="true">Всички</button><button type="button" data-r="smyana" aria-pressed="false">На смяна</button><button type="button" data-r="smetka" aria-pressed="false">Сметката</button><button type="button" data-r="kontrol" aria-pressed="false">Под контрол</button><button type="button" data-r="schupi" aria-pressed="false">Какво се счупи</button></div>
 <div class="radar" id="radarL">
-<article class="vid" data-r="smyana"><div class="pic" style="background-image:url(v02.jpg)"><span class="tag">На смяна</span></div><div class="tx"><a class="t" href="https://youtu.be/aPqfH0OqE5o">Евтиният AI сбърка. Едно копче го оправи (9 цента на месец)</a><small>20.12.2026, 19:30 · 4:59 мин <span class="new">НОВО</span></small></div></article>
+<article class="vid" data-r="smyana"><div class="pic" style="background-image:url(v02.jpg)"><span class="tag">На смяна</span><span class="play" aria-hidden="true">▶</span></div><div class="tx"><a class="t" href="https://youtu.be/aPqfH0OqE5o">Евтиният AI сбърка. Едно копче го оправи (9 цента на месец)</a><small>20.12.2026, 19:30 · 4:59 мин <span class="new">НОВО</span></small></div></article>
 <article class="vid" data-r="smetka"><div class="pic g"><b>Един AI служител, три заплати</b><span class="tag">Сметката</span></div><div class="tx"><a class="t" href="https://youtu.be/SsNuV7nA7W8">Един AI служител, три заплати</a><small>Haiku, Sonnet и Opus на едни и същи 20 запитвания</small></div></article>
 </div>
 <p class="note" id="radarE" hidden>Още няма видео в тази рубрика — абонирай се, за да не го пропуснеш.</p>
@@ -331,13 +333,13 @@ body[data-skin=plan] .art{color:#13306f;--soft:#4a5d8a}
 <section class="band" id="statii"><div class="wrap">
 <h2>Новото на сайта <span class="new">НОВО</span></h2>
 <p class="lead">Всеки ден сайтът получава нова функция — и кратка статия какво е, защо ти помага и как да я пробваш. Понякога — и един практичен въпрос за AI за 5 минути.</p>
-<div class="arts"><!--STATII--><a class="art" href="statii/2026-12-20-kak-da-zapochnesh.html"><small>Нова функция · 20 декември 2026</small><b>Ново: „Как да започнеш“ — три стъпки до твоя AI служител</b><span>Пътят от „пробвам сам“ до „искам го за моя бизнес“ вече е на една страница.</span></a><a class="art" href="statii/01-evtin-ili-skap-model.html"><small>Въпрос · 20 декември 2026</small><b>Евтин или скъп модел за отговори на клиенти?</b><span>Започни с най-евтиния: и трите спазиха всички правила, а евтиният е до 40 пъти по-евтин.</span></a><a class="art" href="statii/2026-12-19-shabloni-po-biznesi.html"><small>Нова функция · 19 декември 2026</small><b>Ново: готови шаблони за салон, автосервиз и магазин</b><span>Три нови текста, които копираш, сменяш детайлите и ползваш веднага.</span></a><a class="art" href="statii/2026-12-19-menyu-radar-pomoshtnik.html"><small>Нова функция · 19 декември 2026</small><b>Ново: меню с раздели, „Радар“ и помощник „Питай ме“</b><span>По-лесно намираш това, което ти трябва — на компютър и на телефон.</span></a><a class="art" href="statii/2026-12-19-igra-chovek-ili-ai.html"><small>Нова функция · 19 декември 2026</small><b>Ново: игра „Човек или AI?“</b><span>Четири въпроса от истинския тест във видео 02. Познай резултатите.</span></a><a class="art" href="statii/2026-12-19-chislata-na-parvia-ekran.html"><small>Нова функция · 19 декември 2026</small><b>Ново: резултатите от теста още на първия екран</b><span>4/10 за човека, 5 → 9/10 за евтиния AI с едно копче, 9 цента на месец.</span></a><!--/STATII--></div>
+<div class="arts"><!--STATII--><a class="art" href="statii/2026-12-21-video-02-na-saita.html"><small>Нова функция · 21 декември 2026</small><b>Ново: видео 02 вече е на сайта — с един клик от първия екран</b><span>Тестът „евтиният AI срещу човек“ вече е публичен: бутонът на първия екран води направо към него.</span></a><a class="art" href="statii/2026-12-20-kak-da-zapochnesh.html"><small>Нова функция · 20 декември 2026</small><b>Ново: „Как да започнеш“ — три стъпки до твоя AI служител</b><span>Пътят от „пробвам сам“ до „искам го за моя бизнес“ вече е на една страница.</span></a><a class="art" href="statii/01-evtin-ili-skap-model.html"><small>Въпрос · 20 декември 2026</small><b>Евтин или скъп модел за отговори на клиенти?</b><span>Започни с най-евтиния: и трите спазиха всички правила, а евтиният е до 40 пъти по-евтин.</span></a><a class="art" href="statii/2026-12-19-shabloni-po-biznesi.html"><small>Нова функция · 19 декември 2026</small><b>Ново: готови шаблони за салон, автосервиз и магазин</b><span>Три нови текста, които копираш, сменяш детайлите и ползваш веднага.</span></a><a class="art" href="statii/2026-12-19-menyu-radar-pomoshtnik.html"><small>Нова функция · 19 декември 2026</small><b>Ново: меню с раздели, „Радар“ и помощник „Питай ме“</b><span>По-лесно намираш това, което ти трябва — на компютър и на телефон.</span></a><a class="art" href="statii/2026-12-19-igra-chovek-ili-ai.html"><small>Нова функция · 19 декември 2026</small><b>Ново: игра „Човек или AI?“</b><span>Четири въпроса от истинския тест във видео 02. Познай резултатите.</span></a><!--/STATII--></div>
 <p style="margin-top:16px"><a href="statii/index.html">Всички статии →</a></p>
 </div></section>
 
 <section class="band" id="rubriki"><div class="wrap">
 <h2>Четири рубрики, всяка седмица — едно видео</h2>
-<p class="lead">Всяка автоматизация е изградена и тествана на живо. Първите видеа излизат скоро в <a href="https://www.youtube.com/@ainasmetka">@ainasmetka</a>.</p>
+<p class="lead">Всяка автоматизация е изградена и тествана на живо. Видеата излизат в <a href="https://www.youtube.com/@ainasmetka">@ainasmetka</a>.</p>
 <div class="series" id="series"></div>
 </div></section>
 
@@ -447,7 +449,7 @@ let gi=0,gs=0;const gm=document.getElementById('game');
 function gd(){if(gi>=G.length){gm.innerHTML='<b style="font-size:22px">Позна '+gs+' от '+G.length+'</b><p class="why">Цялото сравнение — с цените и грешките — е във видео 02.</p><div class="opts"><a class="btn" href="https://www.youtube.com/@ainasmetka?sub_confirmation=1" target="_blank" rel="noopener">Абонирай се</a><button type="button" id="gr">Пак</button></div>';document.getElementById('gr').onclick=()=>{gi=0;gs=0;gd()};return}
 const x=G[gi];gm.innerHTML='<div class="bar"><i style="width:'+(gi/G.length*100)+'%"></i></div><b>'+(gi+1)+'. '+x.q+'</b><div class="opts">'+x.o.map((o,k)=>'<button type="button" data-k="'+k+'">'+o+'</button>').join('')+'</div><p class="why" id="gw"></p>'}
 gm.addEventListener('click',e=>{const b=e.target.closest('button[data-k]');if(!b||gm.dataset.lock)return;const x=G[gi],k=+b.dataset.k;gm.dataset.lock=1;b.classList.add(k===x.a?'ok':'no');gm.querySelector('[data-k="'+x.a+'"]').classList.add('ok');if(k===x.a)gs++;document.getElementById('gw').textContent=x.w;setTimeout(()=>{delete gm.dataset.lock;gi++;gd()},2200)});gd();
-const Q=[['Колко струва AI служител?','Зависи от обема и модела. При 600 задачи на месец с Haiku излиза под 1 € на месец — пробвай калкулатора отгоре.'],['Безопасно ли е?','AI служителят само предлага: пише чернови, а човек ги одобрява. Не изпраща, не трие и не плаща сам.'],['Как да започна?','Опиши задачата във формата за запитване — отговарям с оценка на заплатата на AI служителя.'],['Кога излиза ново видео?','Всяка седмица. Следващото е на 20.12 в 19:30 в @ainasmetka.']];
+const Q=[['Колко струва AI служител?','Зависи от обема и модела. При 600 задачи на месец с Haiku излиза под 1 € на месец — пробвай калкулатора отгоре.'],['Безопасно ли е?','AI служителят само предлага: пише чернови, а човек ги одобрява. Не изпраща, не трие и не плаща сам.'],['Как да започна?','Опиши задачата във формата за запитване — отговарям с оценка на заплатата на AI служителя.'],['Кое е последното видео?','„Евтиният AI сбърка. Едно копче го оправи“ — от 20.12. Виж го в „Радар“ или в @ainasmetka.']];
 const ab=document.getElementById('askb'),ap=document.getElementById('askp');document.getElementById('askq').innerHTML=Q.map((q,i)=>'<button type="button" data-i="'+i+'">'+q[0]+'</button>').join('');
 ab.addEventListener('click',()=>{const on=!ap.classList.contains('on');ap.classList.toggle('on',on);ab.setAttribute('aria-expanded',on)});
 ap.addEventListener('click',e=>{const b=e.target.closest('button[data-i]');if(b)document.getElementById('aska').textContent=Q[b.dataset.i][1]});}
