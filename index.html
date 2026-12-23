@@ -222,6 +222,19 @@ body[data-skin=plan] .gl-f{color:#13306f}
 body[data-skin=plan] .gl details{color:#4a5d8a}body[data-skin=plan] .gl details summary{color:#13306f}
 .gl details p{margin:8px 0 0}.gl details a{color:var(--link)}body[data-skin=plan] .gl details a{color:#1f4fbf}
 .gl-n{color:var(--soft);font-size:14px}
+.pt-bar{height:10px;border-radius:999px;background:var(--line);overflow:hidden;max-width:480px;margin:6px 0 4px}
+.pt-bar i{display:block;height:100%;width:0;background:#1F8A5B;transition:width .4s}
+.pt-c{font:500 14px "IBM Plex Sans",sans-serif;color:var(--soft)}
+.pt{list-style:none;padding:0;margin:14px 0 0;display:grid;gap:8px;counter-reset:pt;max-width:720px}
+.pt li{display:flex;align-items:center;gap:12px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px;counter-increment:pt}
+body[data-skin=plan] .pt li{color:#13306f;--soft:#4a5d8a}
+.pt li::before{content:counter(pt);font:700 13px "IBM Plex Sans",sans-serif;color:var(--soft);min-width:16px;text-align:center}
+.pt input{width:24px;height:24px;flex:none;accent-color:#1F8A5B;cursor:pointer;margin:0}
+.pt a{flex:1;color:inherit;font-weight:500;text-decoration:underline;text-underline-offset:3px;min-height:28px;display:flex;align-items:center}
+.pt small{color:var(--soft);white-space:nowrap;font-size:13px}
+.pt li.ok a{text-decoration:line-through;opacity:.7}
+.pt-done{margin-top:12px;font-weight:500}
+@media (prefers-reduced-motion:reduce){.pt-bar i{transition:none}}
 </style>
 </head>
 <body>
@@ -235,6 +248,7 @@ body[data-skin=plan] .gl details{color:#4a5d8a}body[data-skin=plan] .gl details 
 <a class="it" href="#demo" data-s="demo">Демо на живо <span class="new">НОВО</span></a>
 <a class="it" href="#celi" data-s="celi">Намери AI служител</a>
 <h4>Съдържание</h4>
+<a class="it" href="#pateka" data-s="pateka">Пътека за начинаещи <span class="new">НОВО</span></a>
 <a class="it" href="#radar" data-s="radar">Радар <span class="new">НОВО</span></a>
 <a class="it" href="#statii" data-s="statii">Новото на сайта <span class="new">НОВО</span></a>
 <a class="it" href="#rubriki" data-s="rubriki">Рубрики</a>
@@ -279,6 +293,14 @@ body[data-skin=plan] .gl details{color:#4a5d8a}body[data-skin=plan] .gl details 
 <a href="#kalkulator"><b>Да видя колко струва</b><span>Фишът за заплата — модел, токени, евро</span></a>
 <a href="#demo"><b>Да видя пример на живо</b><span>Утринен отчет на салон, направен от AI</span></a>
 </div></div></section>
+
+<section class="band" id="pateka"><div class="wrap">
+<h2>Пътека за начинаещи <span class="new">НОВО</span></h2>
+<p class="lead">Седем стъпки в ред — от първата дума до шаблон за твоя бизнес. Отметките се пазят само в твоя браузър.</p>
+<div class="pt-bar" aria-hidden="true"><i id="ptb"></i></div><span class="pt-c" id="ptc" aria-live="polite">0 от 7</span>
+<ol class="pt" id="pt"><li data-k="rechnik"><input type="checkbox" aria-label="Отбележи: Речник: думите от видеата"><a href="#rechnik">Речник: думите от видеата</a><small>1 мин</small></li><li data-k="v02"><input type="checkbox" aria-label="Отбележи: Видео: Евтиният AI сбърка. Едно копче го оправи"><a href="https://youtu.be/aPqfH0OqE5o" target="_blank" rel="noopener">Видео: Евтиният AI сбърка. Едно копче го оправи</a><small>4:59</small></li><li data-k="st1"><input type="checkbox" aria-label="Отбележи: Статия: евтин или скъп модел за отговори на клиенти?"><a href="statii/01-evtin-ili-skap-model.html">Статия: евтин или скъп модел за отговори на клиенти?</a><small>2 мин четене</small></li><li data-k="v01"><input type="checkbox" aria-label="Отбележи: Видео: Един AI служител, три заплати"><a href="https://youtu.be/SsNuV7nA7W8" target="_blank" rel="noopener">Видео: Един AI служител, три заплати</a><small>видео</small></li><li data-k="calc"><input type="checkbox" aria-label="Отбележи: Сметни заплатата на AI служител за твоята работа"><a href="#kalkulator">Сметни заплатата на AI служител за твоята работа</a><small>калкулатор</small></li><li data-k="demo"><input type="checkbox" aria-label="Отбележи: Виж утринен отчет на AI служител"><a href="#demo">Виж утринен отчет на AI служител</a><small>демо</small></li><li data-k="tpl"><input type="checkbox" aria-label="Отбележи: Копирай шаблон за твоя бизнес"><a href="#shabloni">Копирай шаблон за твоя бизнес</a><small>шаблон</small></li></ol>
+<p class="pt-done" id="ptd" hidden>Мина цялата пътека. Следващото видео излиза в канала — <a href="https://www.youtube.com/@ainasmetka?sub_confirmation=1" target="_blank" rel="noopener">абонирай се</a>, за да не го пропуснеш.</p>
+</div></section>
 
 <section class="band" id="kalkulator"><div class="wrap calc">
 <form class="inputs" id="f" aria-label="Параметри на AI служителя">
@@ -342,7 +364,7 @@ body[data-skin=plan] .gl details{color:#4a5d8a}body[data-skin=plan] .gl details 
 <section class="band" id="statii"><div class="wrap">
 <h2>Новото на сайта <span class="new">НОВО</span></h2>
 <p class="lead">Всеки ден сайтът получава нова функция — и кратка статия какво е, защо ти помага и как да я пробваш. Понякога — и един практичен въпрос за AI за 5 минути.</p>
-<div class="arts"><!--STATII--><a class="art" href="statii/2026-12-22-rechnik.html"><small>Нова функция · 22 декември 2026</small><b>Ново: речник за една минута — AI думите без жаргон</b><span>Токен, модел, промпт, халюцинация — всяка дума с едно-две изречения и линк към мястото на сайта, където я виждаш на практика.</span></a><a class="art" href="statii/2026-12-21-video-02-na-saita.html"><small>Нова функция · 21 декември 2026</small><b>Ново: видео 02 вече е на сайта — с един клик от първия екран</b><span>Тестът „евтиният AI срещу човек“ вече е публичен: бутонът на първия екран води направо към него.</span></a><a class="art" href="statii/2026-12-20-kak-da-zapochnesh.html"><small>Нова функция · 20 декември 2026</small><b>Ново: „Как да започнеш“ — три стъпки до твоя AI служител</b><span>Пътят от „пробвам сам“ до „искам го за моя бизнес“ вече е на една страница.</span></a><a class="art" href="statii/01-evtin-ili-skap-model.html"><small>Въпрос · 20 декември 2026</small><b>Евтин или скъп модел за отговори на клиенти?</b><span>Започни с най-евтиния: и трите спазиха всички правила, а евтиният е до 40 пъти по-евтин.</span></a><a class="art" href="statii/2026-12-19-shabloni-po-biznesi.html"><small>Нова функция · 19 декември 2026</small><b>Ново: готови шаблони за салон, автосервиз и магазин</b><span>Три нови текста, които копираш, сменяш детайлите и ползваш веднага.</span></a><a class="art" href="statii/2026-12-19-menyu-radar-pomoshtnik.html"><small>Нова функция · 19 декември 2026</small><b>Ново: меню с раздели, „Радар“ и помощник „Питай ме“</b><span>По-лесно намираш това, което ти трябва — на компютър и на телефон.</span></a><!--/STATII--></div>
+<div class="arts"><!--STATII--><a class="art" href="statii/2026-12-23-pateka-za-nachinaeshti.html"><small>Нова функция · 23 декември 2026</small><b>Ново: пътека за начинаещи — 7 стъпки в ред</b><span>Не знаеш откъде да започнеш? Седем стъпки една след друга — от речника до шаблон за твоя бизнес, с отметки и лента за напредъка.</span></a><a class="art" href="statii/2026-12-22-rechnik.html"><small>Нова функция · 22 декември 2026</small><b>Ново: речник за една минута — AI думите без жаргон</b><span>Токен, модел, промпт, халюцинация — всяка дума с едно-две изречения и линк към мястото на сайта, където я виждаш на практика.</span></a><a class="art" href="statii/2026-12-21-video-02-na-saita.html"><small>Нова функция · 21 декември 2026</small><b>Ново: видео 02 вече е на сайта — с един клик от първия екран</b><span>Тестът „евтиният AI срещу човек“ вече е публичен: бутонът на първия екран води направо към него.</span></a><a class="art" href="statii/2026-12-20-kak-da-zapochnesh.html"><small>Нова функция · 20 декември 2026</small><b>Ново: „Как да започнеш“ — три стъпки до твоя AI служител</b><span>Пътят от „пробвам сам“ до „искам го за моя бизнес“ вече е на една страница.</span></a><a class="art" href="statii/01-evtin-ili-skap-model.html"><small>Въпрос · 20 декември 2026</small><b>Евтин или скъп модел за отговори на клиенти?</b><span>Започни с най-евтиния: и трите спазиха всички правила, а евтиният е до 40 пъти по-евтин.</span></a><a class="art" href="statii/2026-12-19-shabloni-po-biznesi.html"><small>Нова функция · 19 декември 2026</small><b>Ново: готови шаблони за салон, автосервиз и магазин</b><span>Три нови текста, които копираш, сменяш детайлите и ползваш веднага.</span></a><!--/STATII--></div>
 <p style="margin-top:16px"><a href="statii/index.html">Всички статии →</a></p>
 </div></section>
 
@@ -480,5 +502,6 @@ const so=new IntersectionObserver(es=>{es.forEach(x=>{if(x.isIntersecting){links
 </script>
 
 <script>(function(){var f=document.getElementById('glf');if(!f)return;var d=[].slice.call(document.querySelectorAll('#gl details')),z=document.getElementById('gl0');f.addEventListener('input',function(){var q=f.value.trim().toLowerCase(),n=0;d.forEach(function(e){var ok=!q||e.dataset.k.indexOf(q)>-1;e.hidden=!ok;if(ok)n++;if(q&&ok&&e.querySelector('summary').textContent.toLowerCase().indexOf(q)>-1)e.open=true;});z.hidden=n>0;});})();</script>
+<script>(function(){var L=document.getElementById('pt');if(!L)return;var K='ains-path',st={};try{st=JSON.parse(localStorage.getItem(K)||'{}')||{}}catch(_){}var li=[].slice.call(L.children);function draw(){var n=0;li.forEach(function(e){var on=!!st[e.dataset.k];e.querySelector('input').checked=on;e.classList.toggle('ok',on);if(on)n++});document.getElementById('ptb').style.width=(n/li.length*100)+'%';document.getElementById('ptc').textContent=n+' от '+li.length;document.getElementById('ptd').hidden=n<li.length}function save(){try{localStorage.setItem(K,JSON.stringify(st))}catch(_){}}li.forEach(function(e){e.querySelector('input').addEventListener('change',function(){st[e.dataset.k]=this.checked;save();draw()});e.querySelector('a').addEventListener('click',function(){st[e.dataset.k]=true;save();draw()})});draw()})();</script>
 </body>
 </html>
