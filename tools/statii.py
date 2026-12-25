@@ -31,7 +31,8 @@ for p in P:
 items = ''.join(f'<a class="it" href="{href(p,"")}"><small>{e(p["type"])} · {dt(p["date"])}</small><b>{e(p["title"])}</b><span>{e(p["lead"])}</span></a>' for p in P)
 open(f'{R}/statii/index.html','w',encoding='utf-8').write(HEAD.format(t='Всички статии', d='Статии за новите функции на сайта и практични въпроси за AI в малкия бизнес.') +
   f'<p class="top"><a href="../index.html">← Към сайта</a></p><h1>Новото на сайта и въпросите за AI</h1><p>Всеки ден — статия за новата функция. Понякога — един практичен въпрос за 5 минути.</p><div class="list">{items}</div></main></body></html>')
-cards = ''.join(f'<a class="art" href="{href(p,"statii/")}"><small>{e(p["type"])} · {dt(p["date"])}</small><b>{e(p["title"])}</b><span>{e(p["lead"])}</span></a>' for p in P[:6])
+Q = [p for p in P if p['type'] == 'Въпрос'][:3]; F = [p for p in P if p['type'] != 'Въпрос'][:6-len(Q)]  # първо въпросите, после новото
+cards = ''.join(f'<a class="art" href="{href(p,"statii/")}"><small>{e(p["type"])} · {dt(p["date"])}</small><b>{e(p["title"])}</b><span>{e(p["lead"])}</span></a>' for p in Q+F)
 f = f'{R}/index.html'; s = open(f, encoding='utf-8').read()
 s = re.sub(r'<!--STATII-->.*?<!--/STATII-->', '<!--STATII-->' + cards + '<!--/STATII-->', s, flags=re.S)
 open(f, 'w', encoding='utf-8').write(s); print(len(P), 'статии')

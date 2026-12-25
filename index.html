@@ -253,6 +253,35 @@ body[data-skin=plan] .sh{color:#13306f;--soft:#4a5d8a}
 .sh-b button.p{background:#1F8A5B;border-color:#1F8A5B;color:#fff}
 .sh-ok{font-size:14px;color:var(--soft);min-height:20px}
 @media(max-width:760px){.sh{grid-template-columns:minmax(0,1fr)}}
+.ph{font-size:clamp(21px,2.4vw,26px);line-height:1.15;margin:0 0 8px}
+.tabs{display:none;flex-wrap:wrap;gap:8px;margin:20px 0 22px}.js .tabs{display:flex}
+.tabs button,.od-ex button,.od-add,.pvbar button{font:500 15px "IBM Plex Sans",sans-serif;min-height:44px;padding:9px 15px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--ink);cursor:pointer}
+.tabs button[aria-selected=true],.od-ex button[aria-pressed=true]{background:var(--accent);color:var(--accentink);border-color:var(--accent)}
+.panel+.panel{margin-top:40px}.js .panel+.panel{margin-top:0}.js .panel:not(.on){display:none}
+.under{margin-top:36px}#start{margin-top:32px}
+.od{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:22px;margin-top:18px;align-items:start}
+.od-in,.od-out{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px}
+.od-out{position:sticky;top:calc(var(--hh,90px) + 12px)}
+.od-in label,.od-in legend{display:block;font-weight:500;margin:16px 0 6px;padding:0}.od-in fieldset{border:0;margin:0;padding:0}
+.od input:not([type=range]),.od select{font:inherit;font-size:16px;width:100%;min-height:44px;padding:9px 11px;border-radius:9px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
+.od input[type=range]{width:100%;min-height:32px;accent-color:#1F8A5B}.od-ex{display:flex;flex-wrap:wrap;gap:8px}
+.od-s{display:grid;grid-template-columns:minmax(0,1fr) 96px 150px 44px;gap:8px;margin-bottom:8px}
+.od-s button{min-height:44px;border:1px solid var(--line);border-radius:9px;background:transparent;color:inherit;font-size:20px;cursor:pointer}
+.od-w{grid-column:1/-1;margin:0;font-size:14px;color:var(--ink);border-left:3px solid var(--accent);padding-left:10px}
+.od-n{font-size:14px;color:var(--soft);margin:8px 0 0}.od-big{font:700 clamp(34px,5vw,48px)/1.05 "IBM Plex Sans",sans-serif;margin:0}
+.od-bar{display:flex;height:16px;border-radius:5px;overflow:hidden;background:var(--line);margin:14px 0 8px}.od-bar i{display:block;background:#1F8A5B}
+.od-out p{margin:8px 0}.od-f{font:500 14px/1.6 "IBM Plex Mono",monospace;overflow-wrap:anywhere}
+.od-b{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}.od-b button,.od-b a{display:inline-flex;align-items:center;font:700 15px "IBM Plex Sans",sans-serif;min-height:44px;padding:9px 15px;border-radius:10px;border:1px solid var(--line);background:transparent;color:inherit;text-decoration:none;cursor:pointer}.od-b button{background:#1F8A5B;border-color:#1F8A5B;color:#fff}
+.us{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:26px 40px;margin-top:22px}.us>div{border-top:1px solid var(--line);padding-top:14px}.us h3{margin:0 0 6px;font-size:19px}.us ul{margin:0;padding-left:20px}.us li{margin:5px 0}.us-n{font-size:14px;color:var(--soft);margin:16px 0 0}
+.step h4{margin:0;font-size:20px}
+.pvnote{margin-top:22px;border:2px dashed var(--accent);border-radius:12px;padding:14px 16px}
+.pvbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:12px max(5vw,16px);border-bottom:2px dashed var(--accent)}.pvbar b{width:100%;font-size:15px}.pvbar button[aria-pressed=true]{background:var(--accent);color:var(--accentink)}
+@media(max-width:900px){.od{grid-template-columns:minmax(0,1fr)}.od-out{position:static}}
+@media(max-width:600px){.us{grid-template-columns:minmax(0,1fr)}.od-in,.od-out{padding:16px}.od-s{grid-template-columns:minmax(0,1fr) 96px 44px;border-bottom:1px solid var(--line);padding-bottom:10px}.od-s .n{grid-column:1/-1}}
+@media(min-width:601px){.scene{height:auto;min-height:clamp(300px,42vw,520px);display:flow-root}.scene .title{position:relative;top:0;width:fit-content;margin:clamp(20px,4vw,48px) 0}}
+.od-m{display:flex;align-items:center;gap:6px;font-size:14px;color:var(--soft)}.od-m input{flex:1}.od-in .od-m{margin:0;font-weight:400}.od-in fieldset{margin-top:16px}
+@media(max-width:600px){.od-s .od-w1{grid-row:2;grid-column:1}.od-s .od-m{grid-row:2;grid-column:2}.od-s button{grid-row:2;grid-column:3}}
+.od-in .od-m{display:flex}
 </style>
 </head>
 <body>
@@ -260,23 +289,18 @@ body[data-skin=plan] .sh{color:#13306f;--soft:#4a5d8a}
 <nav class="side" id="side" aria-label="Раздели на сайта">
 <a class="sb" href="#top"><svg width="24" height="28" viewBox="0 0 30 34" aria-hidden="true"><path d="M3 4h24v25l-3 4-3-4-3 4-3-4-3 4-3-4-3 4-3-4z" fill="#1F8A5B"/><text x="15" y="21" text-anchor="middle" font-family="IBM Plex Sans,sans-serif" font-weight="700" font-size="11" fill="#fff">AI</text></svg>AI на сметка</a>
 <a class="it" href="#nachalo" data-s="nachalo">Начало</a>
-<a class="it" href="#izbor" data-s="izbor">Какво искаш? <span class="new">НОВО</span></a>
+<a class="it" href="#izbor" data-s="izbor">Какво искаш?</a>
 <h4>Инструменти</h4>
+<a class="it" href="#proveri" data-s="proveri">Провери задача <span class="new" data-d="2026-12-25">НОВО</span></a>
 <a class="it" href="#kalkulator" data-s="kalkulator">Калкулатор</a>
-<a class="it" href="#demo" data-s="demo">Демо на живо <span class="new">НОВО</span></a>
-<a class="it" href="#celi" data-s="celi">Намери AI служител</a>
-<a class="it" href="#gotov" data-s="gotov">Готов ли си? <span class="new">НОВО</span></a>
-<h4>Съдържание</h4>
-<a class="it" href="#pateka" data-s="pateka">Пътека за начинаещи <span class="new">НОВО</span></a>
-<a class="it" href="#radar" data-s="radar">Радар <span class="new">НОВО</span></a>
-<a class="it" href="#statii" data-s="statii">Новото на сайта <span class="new">НОВО</span></a>
-<a class="it" href="#rubriki" data-s="rubriki">Рубрики</a>
+<a class="it" href="#demo" data-s="demo">Демо на живо</a>
 <a class="it" href="#shabloni" data-s="shabloni">Безплатни шаблони</a>
-<a class="it" href="#rechnik" data-s="rechnik">Речник <span class="new">НОВО</span></a>
-<a class="it" href="#igra" data-s="igra">Човек или AI <span class="new">НОВО</span></a>
+<h4>Съдържание</h4>
+<a class="it" href="#uchi" data-s="uchi">Гледай и научи</a>
+<a class="it" href="#statii" data-s="statii">Статии</a>
 <h4>Връзка</h4>
-<a class="it" href="#start" data-s="start">Как да започнеш <span class="new">НОВО</span></a>
-<a class="it" href="#spodeli" data-s="spodeli">Сподели <span class="new">НОВО</span></a>
+<a class="it" href="#usluga" data-s="usluga">Услугата <span class="new" data-d="2026-12-25">НОВО</span></a>
+<a class="it" href="#spodeli" data-s="spodeli">Сподели</a>
 <a class="it" href="#zapitvane" data-s="zapitvane">Запитване</a>
 <div class="sc"><a class="s1" href="https://www.youtube.com/@ainasmetka?sub_confirmation=1" target="_blank" rel="noopener">Абонирай се</a><a class="s2" href="https://forms.gle/DWXSZbPYCDaDiU8M8" target="_blank" rel="noopener">Запитване</a></div>
 </nav>
@@ -292,34 +316,52 @@ body[data-skin=plan] .sh{color:#13306f;--soft:#4a5d8a}
 
 <main id="top">
 <section class="scene" id="nachalo" aria-label="Илюстрация">
-<div class="title"><h1 id="heroT"></h1><p id="heroP"></p>
+<div class="title"><h1 id="heroT">Колко време ти взема една задача?</h1><p id="heroP">Сметни какво поема AI, какво остава за теб и колко струва.</p>
 <div class="hook" id="hook" aria-label="Резултати от теста във видео 02">
 <div class="stat"><b><span data-c="4">4</span>/10</b><small>човек, за 21 минути</small></div>
 <div class="stat"><b><span data-c="5">5</span> → <span class="up" data-c="9" data-from="5">9</span>/10</b><small>евтиният AI, с едно копче</small></div>
 <div class="stat"><b><span data-c="9">9</span> ¢</b><small>на месец за същия отчет</small></div>
 </div>
-<div class="hookcta"><a class="btn" href="https://youtu.be/aPqfH0OqE5o" target="_blank" rel="noopener">▶ Гледай теста (4:59)</a><a class="sub" href="https://www.youtube.com/@ainasmetka?sub_confirmation=1" target="_blank" rel="noopener">Абонирай се</a><span>Ново видео: 20.12.2026</span></div>
+<div class="hookcta"><a class="btn" href="https://youtu.be/aPqfH0OqE5o" target="_blank" rel="noopener">▶ Гледай теста (4:59)</a><a class="sub" href="#odit">Провери своя задача</a><span>Ново видео: 20.12.2026</span></div>
 </div>
 <svg id="art" role="img" aria-label="Илюстрация на AI служител на работа"></svg>
 </section>
 
 
 <section class="band" id="izbor"><div class="wrap">
-<p class="facts" style="margin:0 0 14px">2 видеа · 60 измерени отговора на клиенти · 20 тестови дни с демо салон · последно видео: 20.12 <span class="new">НОВО</span></p>
-<h2>Какво искаш да направиш? <span class="new">НОВО</span></h2>
+<p class="facts" style="margin:0 0 14px">2 видеа · 60 измерени отговора на клиенти · 20 тестови дни с демо салон · последно видео: 20.12</p>
+<h2>Какво искаш да направиш?</h2>
 <div class="pick">
-<a href="#celi"><b>Да спестя време</b><span>Три въпроса — кой AI служител ти трябва първи</span></a>
+<a href="#odit"><b>Да спестя време</b><span>Колко часа на месец поема AI от една твоя задача</span></a>
 <a href="#kalkulator" data-pre="cust"><b>Да отговарям на клиенти</b><span>Колко струва AI, който отговаря вместо теб</span></a>
 <a href="#kalkulator"><b>Да видя колко струва</b><span>Фишът за заплата — модел, токени, евро</span></a>
 <a href="#demo"><b>Да видя пример на живо</b><span>Утринен отчет на салон, направен от AI</span></a>
 </div></div></section>
 
-<section class="band" id="pateka"><div class="wrap">
-<h2>Пътека за начинаещи <span class="new">НОВО</span></h2>
-<p class="lead">Седем стъпки в ред — от първата дума до шаблон за твоя бизнес. Отметките се пазят само в твоя браузър.</p>
-<div class="pt-bar" aria-hidden="true"><i id="ptb"></i></div><span class="pt-c" id="ptc" aria-live="polite">0 от 7</span>
-<ol class="pt" id="pt"><li data-k="rechnik"><input type="checkbox" aria-label="Отбележи: Речник: думите от видеата"><a href="#rechnik">Речник: думите от видеата</a><small>1 мин</small></li><li data-k="v02"><input type="checkbox" aria-label="Отбележи: Видео: Евтиният AI сбърка. Едно копче го оправи"><a href="https://youtu.be/aPqfH0OqE5o" target="_blank" rel="noopener">Видео: Евтиният AI сбърка. Едно копче го оправи</a><small>4:59</small></li><li data-k="st1"><input type="checkbox" aria-label="Отбележи: Статия: евтин или скъп модел за отговори на клиенти?"><a href="statii/01-evtin-ili-skap-model.html">Статия: евтин или скъп модел за отговори на клиенти?</a><small>2 мин четене</small></li><li data-k="v01"><input type="checkbox" aria-label="Отбележи: Видео: Един AI служител, три заплати"><a href="https://youtu.be/SsNuV7nA7W8" target="_blank" rel="noopener">Видео: Един AI служител, три заплати</a><small>видео</small></li><li data-k="calc"><input type="checkbox" aria-label="Отбележи: Сметни заплатата на AI служител за твоята работа"><a href="#kalkulator">Сметни заплатата на AI служител за твоята работа</a><small>калкулатор</small></li><li data-k="demo"><input type="checkbox" aria-label="Отбележи: Виж утринен отчет на AI служител"><a href="#demo">Виж утринен отчет на AI служител</a><small>демо</small></li><li data-k="tpl"><input type="checkbox" aria-label="Отбележи: Копирай шаблон за твоя бизнес"><a href="#shabloni">Копирай шаблон за твоя бизнес</a><small>шаблон</small></li></ol>
-<p class="pt-done" id="ptd" hidden>Мина цялата пътека. Следващото видео излиза в канала — <a href="https://www.youtube.com/@ainasmetka?sub_confirmation=1" target="_blank" rel="noopener">абонирай се</a>, за да не го пропуснеш. Или <a href="#spodeli">сподели пътеката с колега</a>.</p>
+<section class="band" id="proveri"><div class="wrap"><h2>Провери своята задача</h2>
+<p class="lead">Три кратки проверки. Нищо от въведеното не се изпраща.</p>
+<div class="tabs" role="tablist" aria-label="Провери своята задача"><button type="button" role="tab" id="t-odit" aria-controls="odit" aria-selected="true">Одит на задача <span class="new" data-d="2026-12-25">НОВО</span></button><button type="button" role="tab" id="t-gotov" aria-controls="gotov" aria-selected="false">Готов ли си?</button><button type="button" role="tab" id="t-celi" aria-controls="celi" aria-selected="false">Кой AI служител?</button></div>
+<div class="panel" role="tabpanel" id="odit" aria-labelledby="t-odit"><h3 class="ph">Одит на една задача</h3>
+<p class="lead">Раздели задачата на стъпки и виж колко време наистина поема AI. Избери пример или въведи своите числа.</p>
+<div class="od">
+<div class="od-in">
+<div class="od-ex" id="odEx" role="group" aria-label="Примери"></div>
+<label for="odN">Коя задача?</label><input id="odN" type="text" maxlength="80" autocomplete="off">
+<label for="odF">Колко пъти на седмица я правиш?</label><input id="odF" type="number" inputmode="decimal" min="0" max="1000" step="any">
+<fieldset><legend>Стъпките и минутите за един път</legend><div id="odS"></div><button type="button" id="odA" class="od-add">Добави стъпка</button></fieldset>
+<label for="odR">Колко от времето ти остава за преглед на черновите: <output id="odRo" for="odR"></output></label><input id="odR" type="range" min="10" max="80" step="5">
+<p class="od-n">Това е твоя преценка. Важи само за стъпките „AI с човек“.</p>
+</div>
+<div class="od-out"><div id="odO" aria-live="polite"></div><div class="od-b"><button type="button" id="odC">Копирай резултата</button><a href="https://forms.gle/DWXSZbPYCDaDiU8M8" target="_blank" rel="noopener">Изпрати запитване</a></div><p class="od-n" id="odM" aria-live="polite">Постави резултата в полето за описание на формата. Оттук нищо не се изпраща само.</p></div>
+</div>
+</div>
+<div class="panel" role="tabpanel" id="gotov" aria-labelledby="t-gotov"><h3 class="ph">Готов ли е бизнесът ти за AI служител?</h3>
+<p class="lead">Осем въпроса, отговаряш с отметка. Накрая получаваш резултат и първата си стъпка. Нищо не се изпраща.</p>
+<div class="rd" id="rd"><label><input type="checkbox" data-i="0"><span>Има задача, която се повтаря всеки ден почти по един и същ начин.</span></label><label><input type="checkbox" data-i="1"><span>Задачата може да се опише с правила: „ако…, тогава…“.</span></label><label><input type="checkbox" data-i="2"><span>Нужните данни са записани на едно място (таблица, календар, поща), а не само в нечия глава.</span></label><label><input type="checkbox" data-i="3"><span>Знаеш горе-долу колко минути на ден отнема тази задача сега.</span></label><label><input type="checkbox" data-i="4"><span>Клиентите пишат по канал, който може да се чете: имейл, форма или съобщения.</span></label><label><input type="checkbox" data-i="5"><span>Някой може да преглежда черновите на AI, преди да стигнат до клиента.</span></label><label><input type="checkbox" data-i="6"><span>Една грешка в черновата може да бъде хваната преди да навреди.</span></label><label><input type="checkbox" data-i="7"><span>Готов си да тестваш поне две седмици, преди да пуснеш AI към клиенти.</span></label></div>
+<div class="rd-r" id="rdr" aria-live="polite"></div></div>
+<div class="panel" role="tabpanel" id="celi" aria-labelledby="t-celi"><h3 class="ph">Намери своя AI служител</h3>
+<p class="lead">Три въпроса — или избери цел директно.</p>
+<div class="find"><div class="quiz" id="quiz"></div><div class="goals" id="goals"></div></div></div>
 </div></section>
 
 <section class="band" id="kalkulator"><div class="wrap calc">
@@ -357,88 +399,78 @@ body[data-skin=plan] .sh{color:#13306f;--soft:#4a5d8a}
 
 
 <section class="band" id="demo"><div class="wrap demo">
-<div><h2>Виж AI служител на живо <span class="new">НОВО</span></h2>
+<div><h2>Виж AI служител на живо</h2>
 <p class="lead">Така изглежда утринният отчет, който AI служителят праща на собственичката на салон в 7:00.</p>
 <ul><li>Кодът проверява графика: застъпвания, отпуски, свободни часове.</li><li>AI чете съобщенията от вечерта и пише чернови на SMS.</li><li>Нищо не се изпраща само — човекът преглежда и натиска.</li><li>Когато е неясно, пита: виж черновата до Камелия.</li></ul>
 <p class="note">Салонът „Ирис“ и всички имена и номера са измислени — това е репетиция преди истински клиент.</p></div>
 <div class="phone"><iframe src="demo.html" title="Утринен отчет — демо салон"></iframe></div>
 </div></section>
 
-<section class="band" id="celi"><div class="wrap">
-<h2>Намери своя AI служител</h2>
-<p class="lead">Три въпроса — или избери цел директно.</p>
-<div class="find"><div class="quiz" id="quiz"></div><div class="goals" id="goals"></div></div>
-</div></section>
+<section class="band" id="shabloni"><div class="wrap"><h2>Безплатни шаблони</h2>
+<p class="lead">Копирай, смени детайлите в [скобите] и пусни в Claude или друг AI асистент. Без регистрация.</p>
+<div class="lib" id="lib"></div></div></section>
 
-
-<section class="band" id="gotov"><div class="wrap">
-<h2>Готов ли е бизнесът ти за AI служител? <span class="new">НОВО</span></h2>
-<p class="lead">Осем въпроса, отговаряш с отметка. Накрая получаваш резултат и първата си стъпка. Нищо не се изпраща.</p>
-<div class="rd" id="rd"><label><input type="checkbox" data-i="0"><span>Има задача, която се повтаря всеки ден почти по един и същ начин.</span></label><label><input type="checkbox" data-i="1"><span>Задачата може да се опише с правила: „ако…, тогава…“.</span></label><label><input type="checkbox" data-i="2"><span>Нужните данни са записани на едно място (таблица, календар, поща), а не само в нечия глава.</span></label><label><input type="checkbox" data-i="3"><span>Знаеш горе-долу колко минути на ден отнема тази задача сега.</span></label><label><input type="checkbox" data-i="4"><span>Клиентите пишат по канал, който може да се чете: имейл, форма или съобщения.</span></label><label><input type="checkbox" data-i="5"><span>Някой може да преглежда черновите на AI, преди да стигнат до клиента.</span></label><label><input type="checkbox" data-i="6"><span>Една грешка в черновата може да бъде хваната преди да навреди.</span></label><label><input type="checkbox" data-i="7"><span>Готов си да тестваш поне две седмици, преди да пуснеш AI към клиенти.</span></label></div>
-<div class="rd-r" id="rdr" aria-live="polite"></div>
-</div></section>
-
-<section class="band" id="radar"><div class="wrap">
-<h2>Радар: видеата и експериментите <span class="new">НОВО</span></h2>
+<section class="band" id="uchi"><div class="wrap"><h2>Гледай и научи</h2>
+<p class="lead">Видеата, пътеката за начинаещи, речникът и играта са на едно място.</p>
+<div class="tabs" role="tablist" aria-label="Гледай и научи"><button type="button" role="tab" id="t-pateka" aria-controls="pateka" aria-selected="true">Пътека</button><button type="button" role="tab" id="t-radar" aria-controls="radar" aria-selected="false">Видеа</button><button type="button" role="tab" id="t-rechnik" aria-controls="rechnik" aria-selected="false">Речник</button><button type="button" role="tab" id="t-igra" aria-controls="igra" aria-selected="false">Игра</button></div>
+<div class="panel" role="tabpanel" id="pateka" aria-labelledby="t-pateka"><h3 class="ph">Пътека за начинаещи</h3>
+<p class="lead">Осем стъпки в ред — от първата дума до шаблон за твоя бизнес. Отметките се пазят само в твоя браузър.</p>
+<div class="pt-bar" aria-hidden="true"><i id="ptb"></i></div><span class="pt-c" id="ptc" aria-live="polite">0 от 8</span>
+<ol class="pt" id="pt"><li data-k="rechnik"><input type="checkbox" aria-label="Отбележи: Речник: думите от видеата"><a href="#rechnik">Речник: думите от видеата</a><small>1 мин</small></li><li data-k="v02"><input type="checkbox" aria-label="Отбележи: Видео: Евтиният AI сбърка. Едно копче го оправи"><a href="https://youtu.be/aPqfH0OqE5o" target="_blank" rel="noopener">Видео: Евтиният AI сбърка. Едно копче го оправи</a><small>4:59</small></li><li data-k="st1"><input type="checkbox" aria-label="Отбележи: Статия: евтин или скъп модел за отговори на клиенти?"><a href="statii/01-evtin-ili-skap-model.html">Статия: евтин или скъп модел за отговори на клиенти?</a><small>2 мин четене</small></li><li data-k="v01"><input type="checkbox" aria-label="Отбележи: Видео: Един AI служител, три заплати"><a href="https://youtu.be/SsNuV7nA7W8" target="_blank" rel="noopener">Видео: Един AI служител, три заплати</a><small>видео</small></li><li data-k="calc"><input type="checkbox" aria-label="Отбележи: Сметни заплатата на AI служител за твоята работа"><a href="#kalkulator">Сметни заплатата на AI служител за твоята работа</a><small>калкулатор</small></li><li data-k="odit"><input type="checkbox" aria-label="Отбележи: Провери колко време поема AI"><a href="#odit">Провери колко време поема AI от една твоя задача</a><small>проверка</small></li><li data-k="demo"><input type="checkbox" aria-label="Отбележи: Виж утринен отчет на AI служител"><a href="#demo">Виж утринен отчет на AI служител</a><small>демо</small></li><li data-k="tpl"><input type="checkbox" aria-label="Отбележи: Копирай шаблон за твоя бизнес"><a href="#shabloni">Копирай шаблон за твоя бизнес</a><small>шаблон</small></li></ol>
+<p class="pt-done" id="ptd" hidden>Мина цялата пътека. Следващото видео излиза в канала — <a href="https://www.youtube.com/@ainasmetka?sub_confirmation=1" target="_blank" rel="noopener">абонирай се</a>, за да не го пропуснеш. Или <a href="#spodeli">сподели пътеката с колега</a>.</p></div>
+<div class="panel" role="tabpanel" id="radar" aria-labelledby="t-radar"><h3 class="ph">Радар: видеата и експериментите</h3>
 <div class="chips" id="chips"><button type="button" data-r="all" aria-pressed="true">Всички</button><button type="button" data-r="smyana" aria-pressed="false">На смяна</button><button type="button" data-r="smetka" aria-pressed="false">Сметката</button><button type="button" data-r="kontrol" aria-pressed="false">Под контрол</button><button type="button" data-r="schupi" aria-pressed="false">Какво се счупи</button></div>
 <div class="radar" id="radarL">
-<article class="vid" data-r="smyana"><div class="pic" style="background-image:url(v02.jpg)"><span class="tag">На смяна</span><span class="play" aria-hidden="true">▶</span></div><div class="tx"><a class="t" href="https://youtu.be/aPqfH0OqE5o">Евтиният AI сбърка. Едно копче го оправи (9 цента на месец)</a><small>20.12.2026, 19:30 · 4:59 мин <span class="new">НОВО</span></small></div></article>
+<article class="vid" data-r="smyana"><div class="pic" style="background-image:url(v02.jpg)"><span class="tag">На смяна</span><span class="play" aria-hidden="true">▶</span></div><div class="tx"><a class="t" href="https://youtu.be/aPqfH0OqE5o">Евтиният AI сбърка. Едно копче го оправи (9 цента на месец)</a><small>20.12.2026, 19:30 · 4:59 мин</small></div></article>
 <article class="vid" data-r="smetka"><div class="pic g"><b>Един AI служител, три заплати</b><span class="tag">Сметката</span></div><div class="tx"><a class="t" href="https://youtu.be/SsNuV7nA7W8">Един AI служител, три заплати</a><small>Haiku, Sonnet и Opus на едни и същи 20 запитвания</small></div></article>
 </div>
 <p class="note" id="radarE" hidden>Още няма видео в тази рубрика — абонирай се, за да не го пропуснеш.</p>
-</div></section>
-
-<section class="band" id="statii"><div class="wrap">
-<h2>Новото на сайта <span class="new">НОВО</span></h2>
-<p class="lead">Всеки ден сайтът получава нова функция — и кратка статия какво е, защо ти помага и как да я пробваш. Понякога — и един практичен въпрос за AI за 5 минути.</p>
-<div class="arts"><!--STATII--><a class="art" href="statii/2026-12-25-spodeli-s-kolega.html"><small>Нова функция · 25 декември 2026</small><b>Ново: „Сподели с колега“ — сайтът с едно натискане</b><span>Познаваш човек с малък бизнес? Изпращаш му калкулатора, демото и шаблоните с едно натискане.</span></a><a class="art" href="statii/2026-12-24-gotov-li-e-biznesat.html"><small>Нова функция · 24 декември 2026</small><b>Ново: готов ли е бизнесът ти за AI служител? Проверка с 8 отметки</b><span>Осем кратки въпроса. Получаваш резултат и първите си три стъпки, без да изпращаш нищо.</span></a><a class="art" href="statii/2026-12-23-pateka-za-nachinaeshti.html"><small>Нова функция · 23 декември 2026</small><b>Ново: пътека за начинаещи — 7 стъпки в ред</b><span>Не знаеш откъде да започнеш? Седем стъпки една след друга — от речника до шаблон за твоя бизнес, с отметки и лента за напредъка.</span></a><a class="art" href="statii/2026-12-22-rechnik.html"><small>Нова функция · 22 декември 2026</small><b>Ново: речник за една минута — AI думите без жаргон</b><span>Токен, модел, промпт, халюцинация — всяка дума с едно-две изречения и линк към мястото на сайта, където я виждаш на практика.</span></a><a class="art" href="statii/2026-12-21-video-02-na-saita.html"><small>Нова функция · 21 декември 2026</small><b>Ново: видео 02 вече е на сайта — с един клик от първия екран</b><span>Тестът „евтиният AI срещу човек“ вече е публичен: бутонът на първия екран води направо към него.</span></a><a class="art" href="statii/2026-12-20-kak-da-zapochnesh.html"><small>Нова функция · 20 декември 2026</small><b>Ново: „Как да започнеш“ — три стъпки до твоя AI служител</b><span>Пътят от „пробвам сам“ до „искам го за моя бизнес“ вече е на една страница.</span></a><!--/STATII--></div>
-<p style="margin-top:16px"><a href="statii/index.html">Всички статии →</a></p>
-</div></section>
-
-<section class="band" id="rubriki"><div class="wrap">
-<h2>Четири рубрики, всяка седмица — едно видео</h2>
+<div id="rubriki" class="under"><h3 class="ph">Четири рубрики, всяка седмица — едно видео</h3>
 <p class="lead">Всяка автоматизация е изградена и тествана на живо. Видеата излизат в <a href="https://www.youtube.com/@ainasmetka">@ainasmetka</a>.</p>
-<div class="series" id="series"></div>
-</div></section>
-
-<section class="band" id="shabloni"><div class="wrap">
-<h2>Безплатни шаблони</h2>
-<p class="lead">Копирай, смени детайлите в [скобите] и пусни в Claude или друг AI асистент. Без регистрация.</p>
-<div class="lib" id="lib"></div>
-</div></section>
-
-
-<section class="band" id="rechnik"><div class="wrap">
-<h2>Речник за една минута <span class="new">НОВО</span></h2>
+<div class="series" id="series"></div></div></div>
+<div class="panel" role="tabpanel" id="rechnik" aria-labelledby="t-rechnik"><h3 class="ph">Речник за една минута</h3>
 <p class="lead">Думите, които чуваш във видеата — с по едно-две изречения, без жаргон.</p>
 <label class="gl-n" for="glf">Търси дума</label><br><input class="gl-f" id="glf" type="search" placeholder="напр. токен" autocomplete="off">
 <div class="gl" id="gl"><details data-k="ai служител програма с изкуствен интелект, която върши една ясно описана работа вместо човек — например подрежда записвания или пише чернови на отговори. има „заплата“: цената на заявките към модела."><summary>AI служител</summary><p>Програма с изкуствен интелект, която върши една ясно описана работа вместо човек — например подрежда записвания или пише чернови на отговори. Има „заплата“: цената на заявките към модела. <a href="#kalkulator">Сметни заплатата →</a></p></details><details data-k="модел „мозъкът“ зад ai — например claude haiku, sonnet или opus. по-големият модел обикновено пише малко по-добре, но струва в пъти повече."><summary>Модел</summary><p>„Мозъкът“ зад AI — например Claude Haiku, Sonnet или Opus. По-големият модел обикновено пише малко по-добре, но струва в пъти повече. <a href="statii/01-evtin-ili-skap-model.html">Евтин или скъп модел? →</a></p></details><details data-k="промпт текстът с инструкции, който даваш на ai: какво да направи, в какъв тон и какво не бива да измисля. добрият промпт е половината работа."><summary>Промпт</summary><p>Текстът с инструкции, който даваш на AI: какво да направи, в какъв тон и какво НЕ бива да измисля. Добрият промпт е половината работа. <a href="#shabloni">Готови шаблони →</a></p></details><details data-k="токен парченце текст, по което се таксува ai — част от дума. плащаш за токените, които пращаш, и за тези, които ai връща."><summary>Токен</summary><p>Парченце текст, по което се таксува AI — част от дума. Плащаш за токените, които пращаш, и за тези, които AI връща.</p></details><details data-k="заявка едно питане към модела и неговият отговор. в калкулатора цената се смята на заявки на ден."><summary>Заявка</summary><p>Едно питане към модела и неговият отговор. В калкулатора цената се смята на заявки на ден. <a href="#kalkulator">Към калкулатора →</a></p></details><details data-k="контекст всичко, което ai вижда в момента: инструкциите, данните и разговора дотук. каквото не е в контекста, ai не го знае."><summary>Контекст</summary><p>Всичко, което AI вижда в момента: инструкциите, данните и разговора дотук. Каквото не е в контекста, AI не го знае.</p></details><details data-k="халюцинация когато ai уверено измисли нещо невярно — час, цена, наличност. затова шаблоните ни изрично забраняват да се измислят факти, а важните неща проверява код."><summary>Халюцинация</summary><p>Когато AI уверено измисли нещо невярно — час, цена, наличност. Затова шаблоните ни изрично забраняват да се измислят факти, а важните неща проверява код. <a href="#shabloni">Шаблони със защита →</a></p></details><details data-k="агент ai, който не само отговаря, а и сам прави стъпки — отваря файлове, проверява, пише. колкото повече може, толкова по-важни са правилата и проверките."><summary>Агент</summary><p>AI, който не само отговаря, а и сам прави стъпки — отваря файлове, проверява, пише. Колкото повече може, толкова по-важни са правилата и проверките.</p></details><details data-k="човек в цикъла ai подготвя чернова, човек я одобрява с едно натискане. така грешката не стига до клиента."><summary>Човек в цикъла</summary><p>AI подготвя чернова, човек я одобрява с едно натискане. Така грешката не стига до клиента. <a href="#demo">Виж демото →</a></p></details></div>
-<p class="gl-n" id="gl0" hidden>Няма такава дума тук — питай в коментарите под видеото.</p>
-</div></section>
-
-<section class="band" id="igra"><div class="wrap">
-<h2>Игра: Човек или AI? <span class="new">НОВО</span></h2>
+<p class="gl-n" id="gl0" hidden>Няма такава дума тук — питай в коментарите под видеото.</p></div>
+<div class="panel" role="tabpanel" id="igra" aria-labelledby="t-igra"><h3 class="ph">Игра: Човек или AI?</h3>
 <p class="lead">Четири въпроса от истинския тест във видео 02. Познай резултатите.</p>
-<div class="game" id="game" aria-live="polite"></div>
+<div class="game" id="game" aria-live="polite"></div></div>
 </div></section>
 
-<section class="band" id="start"><div class="wrap">
-<h2>Как да започнеш <span class="new">НОВО</span></h2>
-<p class="lead">Три стъпки — първите две са безплатни.</p>
+<section class="band" id="statii"><div class="wrap"><h2>Статии</h2>
+<p class="lead">Практични въпроси за AI в малкия бизнес, с числа от нашите тестове. След тях — новото на сайта.</p>
+<div class="arts"><!--STATII--><a class="art" href="statii/02-evtin-ai-s-mislene.html"><small>Въпрос · 25 декември 2026</small><b>Стига ли евтиният AI за сутрешния отчет?</b><span>Да, но с включено „мислене“: от 5 на 9 точки от 10, за около 9 цента на месец.</span></a><a class="art" href="statii/01-evtin-ili-skap-model.html"><small>Въпрос · 20 декември 2026</small><b>Евтин или скъп модел за отговори на клиенти?</b><span>Започни с най-евтиния: и трите спазиха всички правила, а евтиният е до 40 пъти по-евтин.</span></a><a class="art" href="statii/2026-12-25-spodeli-s-kolega.html"><small>Нова функция · 25 декември 2026</small><b>Ново: „Сподели с колега“ — сайтът с едно натискане</b><span>Познаваш човек с малък бизнес? Изпращаш му калкулатора, демото и шаблоните с едно натискане.</span></a><a class="art" href="statii/2026-12-25-odit-na-zadacha.html"><small>Нова функция · 25 декември 2026</small><b>Ново: одит на една задача</b><span>Въвеждаш стъпките и минутите. Виждаш колко часа на месец поема AI и колко остават за теб.</span></a><a class="art" href="statii/2026-12-24-gotov-li-e-biznesat.html"><small>Нова функция · 24 декември 2026</small><b>Ново: готов ли е бизнесът ти за AI служител? Проверка с 8 отметки</b><span>Осем кратки въпроса. Получаваш резултат и първите си три стъпки, без да изпращаш нищо.</span></a><a class="art" href="statii/2026-12-23-pateka-za-nachinaeshti.html"><small>Нова функция · 23 декември 2026</small><b>Ново: пътека за начинаещи — 7 стъпки в ред</b><span>Не знаеш откъде да започнеш? Седем стъпки една след друга — от речника до шаблон за твоя бизнес, с отметки и лента за напредъка.</span></a><!--/STATII--></div>
+<p style="margin-top:16px"><a href="statii/index.html">Всички статии →</a></p></div></section>
+
+<section class="band" id="usluga"><div class="wrap">
+<h2>AI служител за твоя бизнес <span class="new" data-d="2026-12-25">НОВО</span></h2>
+<p class="lead">Една повтаряща се задача, поета от AI, с човек, който одобрява. Първо смятаме дали си струва, после строим.</p>
+<div class="us">
+<div><h3>За теб е, ако</h3><ul><li>задачата се повтаря всяка седмица;</li><li>може да се опише с правила;</li><li>данните са записани някъде;</li><li>има кой да преглежда черновите.</li></ul></div>
+<div><h3>Не е за теб, ако</h3><ul><li>искаш AI да работи без никакъв надзор;</li><li>задачата е различна всеки път;</li><li>търсиш обещание за повече продажби.</li></ul></div>
+<div><h3>Какво влиза</h3><ul><li>оценка на заплатата на AI служителя;</li><li>правилата на задачата, написани ясно;</li><li>изграждане и тест преди старт;</li><li>списък с грешките, които тестът откри.</li></ul></div>
+<div><h3>Какво не влиза</h3><ul><li>плащания, подписи и декларации;</li><li>съобщения до клиенти без твое одобрение;</li><li>правни, данъчни и медицински решения.</li></ul></div>
+</div>
+
+<div id="start"><h3 class="ph">Как да започнеш</h3>
 <div class="ladder">
-<div class="step"><span class="lv">Стъпка 1 · безплатно</span><h3>Пробвай сам</h3><ul><li>Сметни заплатата на AI служител</li><li>Виж демото на утринен отчет</li><li>Копирай шаблон за своя бизнес</li></ul><a class="go2" href="#kalkulator">Към калкулатора</a></div>
-<div class="step"><span class="lv">Стъпка 2 · безплатно</span><h3>Гледай как се прави</h3><ul><li>Всяка седмица — едно видео</li><li>Реални числа, реални грешки</li><li>Шаблоните от видеата — тук, на сайта</li></ul><a class="go2" href="https://www.youtube.com/@ainasmetka?sub_confirmation=1" target="_blank" rel="noopener">Абонирай се</a></div>
-<div class="step top"><span class="lv">Стъпка 3 · по запитване</span><h3>AI служител за твоя бизнес</h3><ul><li>Опишеш задачата</li><li>Получаваш оценка на заплатата му</li><li>Изграждаме го и го тестваме преди старт</li></ul><a class="go2" href="https://forms.gle/DWXSZbPYCDaDiU8M8" target="_blank" rel="noopener">Изпрати запитване</a></div>
-</div></div></section>
+<div class="step"><span class="lv">Стъпка 1 · безплатно</span><h4>Пробвай сам</h4><ul><li>Сметни заплатата на AI служител</li><li>Виж демото на утринен отчет</li><li>Копирай шаблон за своя бизнес</li></ul><a class="go2" href="#kalkulator">Към калкулатора</a></div>
+<div class="step"><span class="lv">Стъпка 2 · безплатно</span><h4>Гледай как се прави</h4><ul><li>Всяка седмица — едно видео</li><li>Реални числа, реални грешки</li><li>Шаблоните от видеата — тук, на сайта</li></ul><a class="go2" href="https://www.youtube.com/@ainasmetka?sub_confirmation=1" target="_blank" rel="noopener">Абонирай се</a></div>
+<div class="step top"><span class="lv">Стъпка 3 · по запитване</span><h4>AI служител за твоя бизнес</h4><ul><li>Опишеш задачата</li><li>Получаваш оценка на заплатата му</li><li>Изграждаме го и го тестваме преди старт</li></ul><a class="go2" href="https://forms.gle/DWXSZbPYCDaDiU8M8" target="_blank" rel="noopener">Изпрати запитване</a></div>
+</div>
+</div>
+<p class="us-n">Няма ценоразпис, защото цената зависи от задачата. Формата е в Google Forms; имейл адресът ми не е публичен.</p>
+</div></section>
 
 <section class="band" id="spodeli"><div class="wrap"><div class="sh">
-<div><h2>Познаваш човек с малък бизнес? <span class="new">НОВО</span></h2><p>Прати му сайта с едно натискане. Без регистрация, без реклами — само сметките.</p><p class="sh-m" id="shm">Виж колко струва AI служител за малък бизнес — калкулатор, демо на живо и безплатни шаблони, без регистрация: https://ainasmetka.github.io/</p></div>
+<div><h2>Познаваш човек с малък бизнес?</h2><p>Прати му сайта с едно натискане. Без регистрация, без реклами — само сметките.</p><p class="sh-m" id="shm">Виж колко струва AI служител за малък бизнес — калкулатор, демо на живо и безплатни шаблони, без регистрация: https://ainasmetka.github.io/</p></div>
 <div><div class="sh-b"><button type="button" class="p" id="shb">Сподели с колега</button><button type="button" id="shc">Копирай съобщението</button></div><p class="sh-ok" id="sho" aria-live="polite"></p></div>
 </div></div></section>
 
 <section class="band" id="zapitvane"><div class="wrap contact" style="padding-top:28px">
 <div><h2>Искаш същото в твоя бизнес?</h2><p class="lead">Опиши задачата — отговарям с оценка на заплатата на AI служителя.</p></div>
-<div><a class="btn" href="https://forms.gle/DWXSZbPYCDaDiU8M8" target="_blank" rel="noopener">Изпрати запитване</a><p class="note">Формата е в Google Forms; имейл адресът ми не е публичен.</p></div>
+<div><a class="btn" href="https://forms.gle/DWXSZbPYCDaDiU8M8" target="_blank" rel="noopener">Изпрати запитване</a></div>
 </div></section>
 </main>
 <nav class="dock" id="dock" aria-label="Бързи действия"><a class="d1" href="https://www.youtube.com/@ainasmetka?sub_confirmation=1" target="_blank" rel="noopener">Абонирай се</a><a class="d2" href="https://forms.gle/DWXSZbPYCDaDiU8M8" target="_blank" rel="noopener">Запитване</a></nav>
@@ -471,7 +503,7 @@ function plan(job){const rooms=[{id:"salon",x:140,y:70,w:300,h:170,l:"Рецеп
 const bot=(x,y,on)=>`<g transform="translate(${x} ${y})"><g class="${on?"pulse":""}" style="transform-origin:0 0"><circle r="${on?30:22}" fill="${on?"#ffd84d":"#fff"}" stroke="#fff" stroke-width="3"/><text y="${on?7:6}" text-anchor="middle" font-family="IBM Plex Sans,sans-serif" font-weight="700" font-size="${on?18:14}" fill="#13306f">AI</text></g><line y1="${on?-30:-22}" y2="${on?-42:-32}" stroke="#fff" stroke-width="3"/><circle cy="${on?-46:-35}" r="4" fill="#fff"/></g>`;
 let r=rooms.map(o=>`<rect x="${o.x}" y="${o.y}" width="${o.w}" height="${o.h}" fill="${o.id===job?"rgba(255,216,77,.16)":"rgba(255,255,255,.04)"}" stroke="#fff" stroke-width="${o.id===job?4:2}"/><text x="${o.x+14}" y="${o.y+28}" font-family="IBM Plex Mono,monospace" font-size="16" font-weight="700" fill="#fff">${o.l}</text>${bot(o.x+o.w/2,o.y+o.h/2+18,o.id===job)}`).join("");
 return `<rect width="1200" height="500" fill="#1f4fbf"/><g stroke="rgba(255,255,255,.12)">${Array.from({length:25},(_,i)=>`<line x1="${i*50}" y1="0" x2="${i*50}" y2="500"/>`).join("")}${Array.from({length:11},(_,i)=>`<line x1="0" y1="${i*50}" x2="1200" y2="${i*50}"/>`).join("")}</g><g transform="translate(430 0)"><rect x="120" y="50" width="620" height="410" fill="none" stroke="#fff" stroke-width="6"/>${r}<path d="M290 240 V260 M590 240 V260 M440 155 H460 M440 350 H460" stroke="#ffd84d" stroke-width="4" stroke-dasharray="6 6"/><text x="120" y="490" font-family="IBM Plex Mono,monospace" font-size="14" fill="#d3defa">ПЛАН НА БИЗНЕСА · М 1:50 · AI на смяна: ${jobs.find(j=>j.id===job).short}</text></g>`}
-function art(){const job=jobs.find(j=>j.id===S.job),pay=eur(ai);const svg=$("art");const narrow=innerWidth<=600;const crop={night:"600 0 600 500",register:"640 20 520 480",plan:"530 30 660 480"};svg.setAttribute("viewBox",narrow?crop[skin]:"0 0 1200 500");svg.setAttribute("preserveAspectRatio",narrow?"xMidYMid meet":"xMidYMax slice");svg.innerHTML=skin==="night"?night(job.name,pay):skin==="register"?register(job.name,pay):plan(job.id);$("heroT").textContent=copy[skin][0];$("heroP").textContent=copy[skin][1]}
+function art(){const job=jobs.find(j=>j.id===S.job),pay=eur(ai);const svg=$("art");const narrow=innerWidth<=600;const crop={night:"600 0 600 500",register:"640 20 520 480",plan:"530 30 660 480"};svg.setAttribute("viewBox",narrow?crop[skin]:"0 0 1200 500");svg.setAttribute("preserveAspectRatio",narrow?"xMidYMid meet":"xMidYMax slice");svg.innerHTML=skin==="night"?night(job.name,pay):skin==="register"?register(job.name,pay):plan(job.id);}
 $("presets").innerHTML=jobs.map(j=>`<button type="button" data-j="${j.id}" aria-pressed="false">${j.name}</button>`).join("");
 $("models").innerHTML=models.map(m=>`<label><input type="radio" name="m" value="${m.id}"><b>${m.name}</b><small>${m.hint}</small></label>`).join("");
 const bind=["vol","mins","rate","tok","fix"];
@@ -502,7 +534,7 @@ $("quiz").addEventListener("click",e=>{const b=e.target.closest("button[data-q]"
 const series=[{b:"НА<br>СМЯНА",t:"На смяна",d:"AI служител за конкретна длъжност — назначаване, работа, фиш.",v:["Утринен отчет за салона","Нощна обработка на фактури"]},{b:"€",t:"Сметката",d:"Сравнения на модели и разходи с реални числа.",v:["Колко струва една автоматизация на месец","Евтин или умен AI"]},{b:"ПОД<br>КОНТРОЛ",t:"Под контрол",d:"Права, одобрения, граници.",v:["AI, който пита преди да действа","Заключи AI в една папка"]},{b:"!",t:"Какво се счупи",d:"Честно за провалите.",v:["Автоматизацията ми спря през нощта","Моделът спира след месец"]}];
 $("series").innerHTML=series.map(s=>`<div class="ser"><div class="badge" aria-hidden="true">${s.b}</div><div><h3>${s.t}</h3><p>${s.d}</p><ol>${s.v.map(x=>`<li>${x}</li>`).join("")}</ol></div></div>`).join("");
 const lib=[{t:"Салон: отговор на запитване за час",n:1,d:"Свободни часове от графика, без да обещаваш зает час.",p:"Ти си рецепционист в салон [име на салона]. Клиентка пита: „[съобщението ѝ]“.\nГрафик за [ден]: [постави часовете и при кого].\nУслуги и продължителност: [списък].\nНапиши SMS до 160 знака: предложи до 2 свободни часа при подходящия служител. Ако няма свободно — кажи го и предложи друг ден. Не обещавай отстъпки. Не измисляй часове."},{t:"Автосервиз: напомняне за обслужване",n:1,d:"Учтиво напомняне по пробег и дата на последното обслужване.",p:"Ти пишеш от името на автосервиз [име]. Клиент: [име], кола: [марка и модел], последно обслужване: [дата], пробег тогава: [км].\nНапиши SMS до 160 знака, който напомня за обслужване и пита кога му е удобно. Без цени, ако не са дадени. Без натиск."},{t:"Магазин: отговор за наличност",n:1,d:"Отговор само по наличността, която си дал — без догадки.",p:"Ти отговаряш на клиенти на магазин [име]. Въпрос: „[съобщението]“.\nНаличност: [продукт — бройки — цена].\nОтговори кратко и учтиво. Ако продуктът липсва в списъка — кажи, че ще провериш и ще пишеш, вместо да гадаеш. Не обещавай доставка, ако не е посочена."},{t:"Утринен отчет за бизнеса",d:"Всекидневно резюме: насрочено, чакащо, спешно.",p:"Ти си моят асистент за утринен отчет. От данните по-долу направи отчет за днес в 5 реда:\n1) Какво е насрочено и кога\n2) Кой чака отговор от мен\n3) Едно спешно нещо\n4) Едно нещо за отлагане\n5) Числото на деня\nАко липсват данни — „няма данни“, не измисляй.\n\nДанни:\n[постави тук]"},{t:"Проверка преди AI агент",d:"6 въпроса, преди агентът да получи достъп.",p:"Преди да пусна AI агент, провери с мен:\n1) До кои папки/акаунти има достъп — може ли по-малко?\n2) Може ли да трие или изпраща? Иска ли одобрение?\n3) Ако сгреши — откъде възстановявам?\n4) Кой вижда данните?\n5) Колко струва на месец при моя обем?\n6) Как разбирам, че е спрял?\nЗа всеки: отговор + риск (нисък/среден/висок)."},{t:"Сметката на автоматизация",d:"Месечен разход по обем и токени.",p:"Изчисли месечния разход на AI автоматизация:\n- Задачи на месец: [брой]\n- Токени на задача: [брой]\n- Цена за 1 млн. токена: [€]\n- Други разходи: [€]\n- Ръчно: [мин] на задача, [€/ч]\nПокажи сметката ред по ред и разликата."}];
-$("lib").innerHTML=lib.map((c,i)=>`<div class="card"><h3>${c.t}${c.n?' <span class="new">НОВО</span>':""}</h3><p>${c.d}</p><pre>${c.p.replace(/&/g,"&amp;").replace(/</g,"&lt;")}</pre><button type="button" data-i="${i}">Копирай</button></div>`).join("");
+$("lib").innerHTML=lib.map((c,i)=>`<div class="card"><h3>${c.t}${c.n?'':""}</h3><p>${c.d}</p><pre>${c.p.replace(/&/g,"&amp;").replace(/</g,"&lt;")}</pre><button type="button" data-i="${i}">Копирай</button></div>`).join("");
 $("lib").addEventListener("click",async e=>{const b=e.target.closest("button[data-i]");if(!b)return;try{await navigator.clipboard.writeText(lib[b.dataset.i].p);b.textContent="Копирано"}catch(_){b.textContent="Маркирай и копирай"}setTimeout(()=>b.textContent="Копирай",2500)});
 }
 {const els=[...document.querySelectorAll("#hook [data-c]")],still=matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -537,5 +569,53 @@ const so=new IntersectionObserver(es=>{es.forEach(x=>{if(x.isIntersecting){links
 <script>(function(){var L=document.getElementById('pt');if(!L)return;var K='ains-path',st={};try{st=JSON.parse(localStorage.getItem(K)||'{}')||{}}catch(_){}var li=[].slice.call(L.children);function draw(){var n=0;li.forEach(function(e){var on=!!st[e.dataset.k];e.querySelector('input').checked=on;e.classList.toggle('ok',on);if(on)n++});document.getElementById('ptb').style.width=(n/li.length*100)+'%';document.getElementById('ptc').textContent=n+' от '+li.length;document.getElementById('ptd').hidden=n<li.length}function save(){try{localStorage.setItem(K,JSON.stringify(st))}catch(_){}}li.forEach(function(e){e.querySelector('input').addEventListener('change',function(){st[e.dataset.k]=this.checked;save();draw()});e.querySelector('a').addEventListener('click',function(){st[e.dataset.k]=true;save();draw()})});draw()})();</script>
 <script>(function(){var B=document.getElementById('rd');if(!B)return;var F=["Избери една задача, която правиш всеки ден, и започни само с нея.", "Запиши правилата ѝ на един лист — това после става промптът.", "Събери данните в една таблица или календар.", "Засечи задачата 3 дни подред — без това няма как да сметнеш ползата.", "Насочи запитванията към един канал (например форма или имейл).", "Реши кой ще одобрява черновите в първите седмици.", "Добави проверка: AI пише чернова, човек натиска „изпрати“.", "Планирай тест с измислени или стари данни, преди да стигнеш до клиенти."],R=document.getElementById('rdr'),C=[].slice.call(B.querySelectorAll('input'));function draw(){var miss=C.filter(function(c){return!c.checked}).map(function(c){return F[+c.dataset.i]}),n=C.length-miss.length,h,t,l;if(n<=3){h='Рано е — и това е нормално';t='Започни с безплатен шаблон и една задача. AI служител има смисъл, когато задачата е ясна.';l='<a class="go2" href="#shabloni">Към шаблоните</a>'}else if(n<=6){h='Почти си готов';t='Остават няколко стъпки — направи ги и сметни ползата.';l='<a class="go2" href="#kalkulator">Сметни заплатата на AI служител</a>'}else{h='Готов си за AI служител';t='Имаш задача, данни и човек за проверка. Виж как изглежда на практика или опиши задачата си.';l='<a class="go2" href="#demo">Виж демото</a> <a class="go2" href="https://forms.gle/DWXSZbPYCDaDiU8M8" target="_blank" rel="noopener">Изпрати запитване</a>'}R.innerHTML='<span class="rd-s">'+n+' от '+C.length+'</span><h3>'+h+'</h3><p>'+t+'</p>'+(miss.length?'<p><b>Твоите следващи стъпки:</b></p><ul>'+miss.slice(0,3).map(function(x){return'<li>'+x+'</li>'}).join('')+'</ul>':'')+l}B.addEventListener('change',draw);draw()})();</script>
 <script>(function(){var b=document.getElementById('shb');if(!b)return;var m=document.getElementById('shm').textContent,o=document.getElementById('sho'),u='https://ainasmetka.github.io/';function copy(){var done=function(){o.textContent='Копирано — постави го в съобщение.'},fail=function(){o.textContent='Маркирай текста отляво и го копирай.'};if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(m).then(done,fail)}else{try{var t=document.createElement('textarea');t.value=m;t.setAttribute('readonly','');t.style.position='fixed';t.style.opacity='0';document.body.appendChild(t);t.select();document.execCommand('copy')?done():fail();t.remove()}catch(_){fail()}}}b.addEventListener('click',function(){if(navigator.share){navigator.share({title:'AI на сметка',text:m.replace(u,'').trim(),url:u}).then(function(){o.textContent='Благодаря, че сподели!'},function(){})}else copy()});document.getElementById('shc').addEventListener('click',copy)})();</script>
+<script>
+{
+const D=document,E=D.documentElement,id=x=>D.getElementById(x);E.classList.add('js');
+// височината на горната лента, за да не закрива заглавията
+const hh=()=>{const h=D.querySelector('header').offsetHeight;E.style.setProperty('--hh',h+'px');E.style.scrollPaddingTop=h+12+'px'};hh();addEventListener('resize',hh);
+// „НОВО“ изчезва 14 дни след датата
+D.querySelectorAll('.new[data-d]').forEach(e=>{const[y,m,d]=e.dataset.d.split('-').map(Number);if(Date.now()>new Date(y,m-1,d+14).getTime())e.remove()});
+// раздели с табове; старите линкове (#gotov, #rechnik…) отварят правилния таб
+const show=p=>{const s=p.closest('section');s.querySelectorAll('.panel').forEach(x=>x.classList.toggle('on',x===p));s.querySelectorAll('[role=tab]').forEach(t=>{const on=t.getAttribute('aria-controls')===p.id;t.setAttribute('aria-selected',on);t.tabIndex=on?0:-1})};
+D.querySelectorAll('.tabs').forEach(L=>{const T=[...L.children];show(id(T[0].getAttribute('aria-controls')));
+L.addEventListener('click',e=>{const t=e.target.closest('[role=tab]');if(t)show(id(t.getAttribute('aria-controls')))});
+L.addEventListener('keydown',e=>{const d={ArrowRight:1,ArrowLeft:-1}[e.key];if(!d)return;e.preventDefault();const t=T[(T.indexOf(D.activeElement)+d+T.length)%T.length];show(id(t.getAttribute('aria-controls')));t.focus()})});
+const go=h=>{const t=h.length>1&&id(h.slice(1)),p=t&&t.closest('.panel');if(!p)return false;show(p);(t===p?p.closest('section').querySelector('.tabs'):t).scrollIntoView();return true};
+D.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(a&&go(a.getAttribute('href'))){e.preventDefault();try{history.replaceState(null,'',a.getAttribute('href'))}catch(_){}}});
+addEventListener('hashchange',()=>go(location.hash));if(location.hash)go(location.hash);
+// одит на задача
+const W={ai:'AI сам',both:'AI с човек',man:'Само човек'},X=[
+{k:'Отговори на клиенти',f:25,s:[['Прочитам въпроса и намирам отговора',3,'both'],['Пиша отговора',4,'both'],['Преглеждам и изпращам',1,'man']]},
+{k:'Утринен отчет',f:6,s:[['Събирам графика и съобщенията',6,'ai'],['Търся застъпвания и отпуски',8,'both'],['Пиша съобщения до клиентите',9,'both'],['Изпращам съобщенията',2,'man']]},
+{k:'Фактури',f:20,s:[['Прехвърлям данните от фактурата',4,'both'],['Сверявам сумите',2,'ai'],['Осчетоводявам и плащам',3,'man']]}];
+let st,ex=0,text='';
+const load=i=>{ex=i;const x=X[i];st={s:x.s.map(a=>({n:a[0],m:a[1],w:a[2]}))};id('odN').value=x.k;id('odF').value=x.f;id('odR').value=30;rows();calc()};
+const el=(t,o)=>Object.assign(D.createElement(t),o);
+const rows=()=>{const B=id('odS');B.replaceChildren(...st.s.map((r,i)=>{const d=el('div',{className:'od-s'});
+const n=el('input',{type:'text',className:'n',value:r.n,maxLength:80,placeholder:'Стъпка'}),m=el('input',{type:'number',className:'m',value:r.m,min:0,max:600,step:'any',inputMode:'decimal'}),w=el('select',{className:'od-w1'}),x=el('button',{type:'button',textContent:'×'});
+n.setAttribute('aria-label','Стъпка '+(i+1));m.setAttribute('aria-label','Минути за стъпка '+(i+1));w.setAttribute('aria-label','Кой прави стъпка '+(i+1));x.setAttribute('aria-label','Махни стъпка '+(i+1));
+for(const k in W)w.append(el('option',{value:k,textContent:W[k]}));w.value=r.w;const p=el('p',{className:'od-w',hidden:true,textContent:'Тази стъпка е рискова. По-добре човек да я одобрява.'});
+const risk=()=>p.hidden=!(r.w==='ai'&&/плащ|подпис|деклара|изпращ|изпрат|изтри|осчетовод/i.test(r.n));risk();
+n.oninput=()=>{r.n=n.value;own();risk();calc()};m.oninput=()=>{r.m=m.value;own();calc()};w.onchange=()=>{r.w=w.value;own();risk();calc()};x.disabled=st.s.length<2;x.onclick=()=>{st.s.splice(i,1);own();rows();calc();id('odA').focus()};
+const l=el('label',{className:'od-m'});l.append(m,'мин');d.append(n,l,w,x,p);return d}));id('odA').hidden=st.s.length>=8};
+const own=()=>{ex=-1;mark()},mark=()=>[...id('odEx').children].forEach((b,i)=>b.setAttribute('aria-pressed',i===ex));
+const num=(v,mx)=>Math.min(mx,Math.max(0,parseFloat(String(v).replace(',','.'))||0)),f1=v=>v.toLocaleString('bg-BG',{maximumFractionDigits:1});
+const calc=()=>{const f=num(id('odF').value,1000),r=+id('odR').value;id('odRo').textContent=r+'%';const sum=k=>st.s.filter(x=>x.w===k).reduce((a,x)=>a+num(x.m,600),0);
+const a=sum('ai'),b=sum('both'),c=sum('man'),T=a+b+c,sv=a+b*(1-r/100),h=x=>x*f/60*4.33,pc=T?sv/T:0,O=id('odO');mark();
+if(!T||!f){O.replaceChildren(el('p',{textContent:'Въведи минути и колко пъти на седмица, за да видиш сметката.'}));text='';return}
+const H=h(sv),bar=el('div',{className:'od-bar'}),i=el('i',{});i.style.width=pc*100+'%';bar.append(i);
+const v=H<2?'Ползата е малка. Потърси задача, която правиш по-често или по-дълго.':c/T>.6?'Повечето работа остава за човек. AI помага, но не поема задачата.':'Добър кандидат за първи опит. Засечи времето преди и след две седмици.';
+const F=[f1(T)+' мин на път × '+f1(f)+' пъти на седмица × '+Math.round(pc*100)+'% ÷ 60 × 4,33 = '+f1(H)+' ч'];
+O.replaceChildren(...(ex>=0?[el('p',{className:'od-n',textContent:'Примерни числа. Смени ги с твоите.'})]:[]),el('p',{className:'od-big',textContent:f1(H)+' ч на месец'}),el('p',{textContent:'поема AI от общо '+f1(h(T))+' ч. За теб остават '+f1(h(T-sv))+' ч.'}),bar,el('p',{textContent:v}),el('p',{className:'od-f',textContent:F[0]}));
+text='Задача: '+(id('odN').value.trim()||'без име')+'\nПъти на седмица: '+f1(f)+'\nСтъпки:\n'+st.s.map(x=>'- '+(x.n.trim()||'стъпка')+': '+f1(num(x.m,600))+' мин, '+W[x.w]).join('\n')+'\nПреглед на черновите: '+r+'% (моя преценка)\nВреме, което поема AI: около '+f1(H)+' ч на месец от общо '+f1(h(T))+' ч'};
+X.forEach((x,i)=>{const b=el('button',{type:'button',textContent:x.k});b.onclick=()=>load(i);id('odEx').append(b)});
+id('odN').oninput=()=>{own();calc()};id('odF').oninput=()=>{own();calc()};id('odR').oninput=calc;
+id('odA').onclick=()=>{st.s.push({n:'',m:5,w:'both'});own();rows();calc();id('odS').lastChild.querySelector('input').focus()};
+id('odC').onclick=async()=>{const M=id('odM');if(!text){M.textContent='Първо въведи числата.';return}try{await navigator.clipboard.writeText(text);M.textContent='Копирано. Постави го в полето за описание на формата.'}catch(_){M.textContent=text;M.style.whiteSpace='pre-line'}};
+load(0);
+}
+
+</script>
 </body>
 </html>
