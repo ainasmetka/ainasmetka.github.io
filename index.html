@@ -306,6 +306,13 @@ body[data-skin=plan] .sh{color:#13306f;--soft:#4a5d8a}
 .pr-q{padding-left:22px;margin:8px 0;font-size:15px}.pr-q li{margin:0 0 14px}.pr-q small{display:block;color:var(--soft);font-size:14px;margin-top:3px}.pr-n{color:var(--soft)}.pr p.pr-n{font-size:14px}
 body .vid .pr,body .vid .pr summary{color:var(--ink)}body .vid .pr{background:none;border:0;padding:0;max-width:none}
 .radar{align-items:start}
+.pick a{grid-template-rows:auto 1fr auto}.pick small{font-size:14px;font-weight:500;align-self:end;border-top:1px solid var(--line);padding-top:8px;margin-top:4px}
+.nx{display:grid;grid-template-columns:minmax(0,1fr) 150px auto;gap:10px 22px;align-items:center;margin:16px 0 0;padding:16px 18px;border:2px solid #1F8A5B;border-radius:14px;background:var(--card);color:var(--ink);text-decoration:none}
+.nx[hidden]{display:none}body[data-skin=plan] .nx,body[data-skin=plan] .kp-t{color:#13306f;--soft:#4a5d8a}.nx:hover,.nx:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.nx-t{display:grid;gap:3px}.nx-t b{font-size:18px}.nx-t span{color:var(--soft);font-size:15px}
+.nx-r{display:grid;gap:4px}.nx-r i{display:block;height:8px;border-radius:5px;background:var(--line);overflow:hidden}.nx-r u{display:block;height:100%;width:0;background:#1F8A5B}.nx-r small{font-size:14px;color:var(--soft)}
+.nx-g{font-weight:700;background:#1F8A5B;color:#fff;border-radius:10px;padding:11px 16px;min-height:44px}
+@media(max-width:700px){.nx{grid-template-columns:minmax(0,1fr) auto}.nx-t{grid-column:1/-1}}
 </style>
 </head>
 <body>
@@ -315,7 +322,7 @@ body .vid .pr,body .vid .pr summary{color:var(--ink)}body .vid .pr{background:no
 <a class="it" href="#nachalo" data-s="nachalo">Начало</a>
 <a class="it" href="#izbor" data-s="izbor">Какво искаш?</a>
 <h4>Инструменти</h4>
-<a class="it" href="#proveri" data-s="proveri">Провери задача <span class="new" data-d="2026-12-25">НОВО</span></a>
+<a class="it" href="#proveri" data-s="proveri">Провери задача</a>
 <a class="it" href="#kalkulator" data-s="kalkulator">Калкулатор</a>
 <a class="it" href="#demo" data-s="demo">Демо на живо</a>
 <a class="it" href="#shabloni" data-s="shabloni">Безплатни шаблони</a>
@@ -355,17 +362,18 @@ body .vid .pr,body .vid .pr summary{color:var(--ink)}body .vid .pr{background:no
 <section class="band" id="izbor"><div class="wrap">
 <p class="facts" style="margin:0 0 14px">2 видеа · 60 измерени отговора на клиенти · 20 тестови дни с демо салон · последно видео: 20.12</p>
 <h2>Какво искаш да направиш?</h2>
+<a class="nx" id="nx" href="#pateka" hidden><span class="nx-t"><b id="nxH"></b><span id="nxS"></span></span><span class="nx-r"><i aria-hidden="true"><u id="nxB"></u></i><small id="nxN"></small></span><span class="nx-g" id="nxG">Отвори</span></a>
 <div class="pick">
-<a href="#odit"><b>Да спестя време</b><span>Колко часа на месец поема AI от една твоя задача</span></a>
-<a href="#kalkulator" data-pre="cust"><b>Да отговарям на клиенти</b><span>Колко струва AI, който отговаря вместо теб</span></a>
-<a href="#kalkulator"><b>Да видя колко струва</b><span>Фишът за заплата — модел, токени, евро</span></a>
-<a href="#demo"><b>Да видя пример на живо</b><span>Утринен отчет на салон, направен от AI</span></a>
+<a href="#odit"><b>Да спестя време</b><span>Колко часа на месец поема AI от една твоя задача</span><small>Първа стъпка: избери готов пример</small></a>
+<a href="#kalkulator" data-pre="cust"><b>Да отговарям на клиенти</b><span>Колко струва AI, който отговаря вместо теб</span><small>Първа стъпка: смени броя запитвания</small></a>
+<a href="#kalkulator"><b>Да видя колко струва</b><span>Фишът за заплата — модел, токени, евро</span><small>Първа стъпка: избери длъжност</small></a>
+<a href="#demo"><b>Да видя пример на живо</b><span>Утринен отчет на салон, направен от AI</span><small>Първа стъпка: прочети проблемите за деня</small></a>
 </div>
 <a class="kp-t" href="#kapani"><span>В този график има 4 капана. Аз пропуснах 2.</span><b>Ще ги намериш ли?</b><span class="new" data-d="2026-12-27">НОВО</span></a></div></section>
 
 <section class="band" id="proveri"><div class="wrap"><h2>Провери своята задача</h2>
 <p class="lead">Три кратки проверки. Нищо от въведеното не се изпраща.</p>
-<div class="tabs" role="tablist" aria-label="Провери своята задача"><button type="button" role="tab" id="t-odit" aria-controls="odit" aria-selected="true">Одит на задача <span class="new" data-d="2026-12-25">НОВО</span></button><button type="button" role="tab" id="t-gotov" aria-controls="gotov" aria-selected="false">Готов ли си?</button><button type="button" role="tab" id="t-celi" aria-controls="celi" aria-selected="false">Кой AI служител?</button></div>
+<div class="tabs" role="tablist" aria-label="Провери своята задача"><button type="button" role="tab" id="t-odit" aria-controls="odit" aria-selected="true">Одит на задача</button><button type="button" role="tab" id="t-gotov" aria-controls="gotov" aria-selected="false">Готов ли си?</button><button type="button" role="tab" id="t-celi" aria-controls="celi" aria-selected="false">Кой AI служител?</button></div>
 <div class="panel" role="tabpanel" id="odit" aria-labelledby="t-odit"><h3 class="ph">Одит на една задача</h3>
 <p class="lead">Раздели задачата на стъпки и виж колко време наистина поема AI. Избери пример или въведи своите числа.</p>
 <div class="od">
@@ -440,9 +448,9 @@ body .vid .pr,body .vid .pr summary{color:var(--ink)}body .vid .pr{background:no
 <p class="lead">Видеата, пътеката за начинаещи, речникът и игрите са на едно място.</p>
 <div class="tabs" role="tablist" aria-label="Гледай и научи"><button type="button" role="tab" id="t-pateka" aria-controls="pateka" aria-selected="true">Пътека</button><button type="button" role="tab" id="t-radar" aria-controls="radar" aria-selected="false">Видеа <span class="new" data-d="2026-12-28">НОВО</span></button><button type="button" role="tab" id="t-rechnik" aria-controls="rechnik" aria-selected="false">Речник</button><button type="button" role="tab" id="t-igra" aria-controls="igra" aria-selected="false">Игри <span class="new" data-d="2026-12-27">НОВО</span></button></div>
 <div class="panel" role="tabpanel" id="pateka" aria-labelledby="t-pateka"><h3 class="ph">Пътека за начинаещи</h3>
-<p class="lead">Осем стъпки в ред — от първата дума до шаблон за твоя бизнес. Отметките се пазят само в твоя браузър.</p>
+<p class="lead">Осем стъпки в ред — от първата дума до шаблон за твоя бизнес. Отметките се пазят само в твоя браузър, а в началото на сайта те чака следващата стъпка. <span class="new" data-d="2026-12-29">НОВО</span></p>
 <div class="pt-bar" aria-hidden="true"><i id="ptb"></i></div><span class="pt-c" id="ptc" aria-live="polite">0 от 8</span>
-<ol class="pt" id="pt"><li data-k="rechnik"><input type="checkbox" aria-label="Отбележи: Речник: думите от видеата"><a href="#rechnik">Речник: думите от видеата</a><small>1 мин</small></li><li data-k="v02"><input type="checkbox" aria-label="Отбележи: Видео: Евтиният AI сбърка. Едно копче го оправи"><a href="https://youtu.be/aPqfH0OqE5o" target="_blank" rel="noopener">Видео: Евтиният AI сбърка. Едно копче го оправи</a><small>4:59</small></li><li data-k="st1"><input type="checkbox" aria-label="Отбележи: Статия: евтин или скъп модел за отговори на клиенти?"><a href="statii/01-evtin-ili-skap-model.html">Статия: евтин или скъп модел за отговори на клиенти?</a><small>2 мин четене</small></li><li data-k="v01"><input type="checkbox" aria-label="Отбележи: Видео: Един AI служител, три заплати"><a href="https://youtu.be/SsNuV7nA7W8" target="_blank" rel="noopener">Видео: Един AI служител, три заплати</a><small>видео</small></li><li data-k="calc"><input type="checkbox" aria-label="Отбележи: Сметни заплатата на AI служител за твоята работа"><a href="#kalkulator">Сметни заплатата на AI служител за твоята работа</a><small>калкулатор</small></li><li data-k="odit"><input type="checkbox" aria-label="Отбележи: Провери колко време поема AI"><a href="#odit">Провери колко време поема AI от една твоя задача</a><small>проверка</small></li><li data-k="demo"><input type="checkbox" aria-label="Отбележи: Виж утринен отчет на AI служител"><a href="#demo">Виж утринен отчет на AI служител</a><small>демо</small></li><li data-k="tpl"><input type="checkbox" aria-label="Отбележи: Копирай шаблон за твоя бизнес"><a href="#shabloni">Копирай шаблон за твоя бизнес</a><small>шаблон</small></li></ol>
+<ol class="pt" id="pt"><li data-k="rechnik"><input type="checkbox" aria-label="Отбележи: Речник: думите от видеата"><a href="#rechnik">Речник: думите от видеата</a><small>1 мин</small></li><li data-k="v02"><input type="checkbox" aria-label="Отбележи: Видео: Евтиният AI сбърка. Едно копче го оправи"><a href="https://youtu.be/aPqfH0OqE5o" target="_blank" rel="noopener">Видео: Евтиният AI сбърка. Едно копче го оправи</a><small>4:59</small></li><li data-k="st1"><input type="checkbox" aria-label="Отбележи: Статия: евтин или скъп модел за отговори на клиенти?"><a href="statii/01-evtin-ili-skap-model.html">Статия: евтин или скъп модел за отговори на клиенти?</a><small>5 мин четене</small></li><li data-k="v01"><input type="checkbox" aria-label="Отбележи: Видео: Един AI служител, три заплати"><a href="https://youtu.be/SsNuV7nA7W8" target="_blank" rel="noopener">Видео: Един AI служител, три заплати</a><small>6:56</small></li><li data-k="calc"><input type="checkbox" aria-label="Отбележи: Сметни заплатата на AI служител за твоята работа"><a href="#kalkulator">Сметни заплатата на AI служител за твоята работа</a><small>калкулатор</small></li><li data-k="odit"><input type="checkbox" aria-label="Отбележи: Провери колко време поема AI"><a href="#odit">Провери колко време поема AI от една твоя задача</a><small>проверка</small></li><li data-k="demo"><input type="checkbox" aria-label="Отбележи: Виж утринен отчет на AI служител"><a href="#demo">Виж утринен отчет на AI служител</a><small>демо</small></li><li data-k="tpl"><input type="checkbox" aria-label="Отбележи: Копирай шаблон за твоя бизнес"><a href="#shabloni">Копирай шаблон за твоя бизнес</a><small>шаблон</small></li></ol>
 <p class="pt-done" id="ptd" hidden>Мина цялата пътека. Следващото видео излиза в канала — <a href="https://www.youtube.com/@ainasmetka?sub_confirmation=1" target="_blank" rel="noopener">абонирай се</a>, за да не го пропуснеш. Или <a href="#spodeli">сподели пътеката с колега</a>.</p></div>
 <div class="panel" role="tabpanel" id="radar" aria-labelledby="t-radar"><h3 class="ph">Радар: видеата и експериментите</h3>
 <div class="chips" id="chips"><button type="button" data-r="all" aria-pressed="true">Всички</button><button type="button" data-r="smyana" aria-pressed="false">На смяна</button><button type="button" data-r="smetka" aria-pressed="false">Сметката</button><button type="button" data-r="kontrol" aria-pressed="false">Под контрол</button><button type="button" data-r="schupi" aria-pressed="false">Какво се счупи</button></div>
@@ -581,7 +589,7 @@ body .vid .pr,body .vid .pr summary{color:var(--ink)}body .vid .pr{background:no
 
 <section class="band" id="statii"><div class="wrap"><h2>Статии</h2>
 <p class="lead">Практични въпроси за AI в малкия бизнес, с числа от нашите тестове. След тях — новото на сайта.</p>
-<div class="arts"><!--STATII--><a class="art" href="statii/02-evtin-ai-s-mislene.html"><small>Въпрос · 25 декември 2026</small><b>Стига ли евтиният AI за сутрешния отчет?</b><span>Да, но с включено „мислене“: от 5 на 9 точки от 10, за около 9 цента на месец.</span></a><a class="art" href="statii/01-evtin-ili-skap-model.html"><small>Въпрос · 20 декември 2026</small><b>Евтин или скъп модел за отговори на клиенти?</b><span>Започни с най-евтиния: и трите спазиха всички правила, а евтиният е до 40 пъти по-евтин.</span></a><a class="art" href="statii/2026-12-28-promptat-ot-videoto.html"><small>Нова функция · 28 декември 2026</small><b>Ново: вземи промпта от видеото</b><span>Точните инструкции и данни от двете видеа, готови за копиране. Повтори теста сам и провери какво пропуска твоят AI.</span></a><a class="art" href="statii/2026-12-27-nameri-kapanite.html"><small>Нова функция · 27 декември 2026</small><b>Ново: намери четирите капана в графика</b><span>Същият график от теста във видео 02. Аз хванах два от четирите капана. Ще се справиш ли по-добре?</span></a><a class="art" href="statii/2026-12-25-spodeli-s-kolega.html"><small>Нова функция · 25 декември 2026</small><b>Ново: „Сподели с колега“ — сайтът с едно натискане</b><span>Познаваш човек с малък бизнес? Изпращаш му калкулатора, демото и шаблоните с едно натискане.</span></a><a class="art" href="statii/2026-12-25-odit-na-zadacha.html"><small>Нова функция · 25 декември 2026</small><b>Ново: одит на една задача</b><span>Въвеждаш стъпките и минутите. Виждаш колко часа на месец поема AI и колко остават за теб.</span></a><!--/STATII--></div>
+<div class="arts"><!--STATII--><a class="art" href="statii/02-evtin-ai-s-mislene.html"><small>Въпрос · 25 декември 2026</small><b>Стига ли евтиният AI за сутрешния отчет?</b><span>Да, но с включено „мислене“: от 5 на 9 точки от 10, за около 9 цента на месец.</span></a><a class="art" href="statii/01-evtin-ili-skap-model.html"><small>Въпрос · 20 декември 2026</small><b>Евтин или скъп модел за отговори на клиенти?</b><span>Започни с най-евтиния: и трите спазиха всички правила, а евтиният е до 40 пъти по-евтин.</span></a><a class="art" href="statii/2026-12-29-prodalzhi-ottuk.html"><small>Нова функция · 29 декември 2026</small><b>Ново: „Продължи оттук“</b><span>Сайтът помни докъде си стигнал и ти показва само следващата стъпка.</span></a><a class="art" href="statii/2026-12-28-promptat-ot-videoto.html"><small>Нова функция · 28 декември 2026</small><b>Ново: вземи промпта от видеото</b><span>Точните инструкции и данни от двете видеа, готови за копиране. Повтори теста сам и провери какво пропуска твоят AI.</span></a><a class="art" href="statii/2026-12-27-nameri-kapanite.html"><small>Нова функция · 27 декември 2026</small><b>Ново: намери четирите капана в графика</b><span>Същият график от теста във видео 02. Аз хванах два от четирите капана. Ще се справиш ли по-добре?</span></a><a class="art" href="statii/2026-12-25-spodeli-s-kolega.html"><small>Нова функция · 25 декември 2026</small><b>Ново: „Сподели с колега“ — сайтът с едно натискане</b><span>Познаваш човек с малък бизнес? Изпращаш му калкулатора, демото и шаблоните с едно натискане.</span></a><!--/STATII--></div>
 <p style="margin-top:16px"><a href="statii/index.html">Всички статии →</a></p></div></section>
 
 <section class="band" id="usluga"><div class="wrap">
@@ -784,6 +792,19 @@ else{b.classList.add('no');miss++;F.textContent=H[b.dataset.id]||'Тук вси�
 <script>
 document.querySelectorAll('.pr').forEach(d=>{d.addEventListener('click',async e=>{const b=e.target.closest('[data-cp]');if(!b)return;const x=document.getElementById(b.dataset.cp);try{await navigator.clipboard.writeText(x.textContent);b.textContent='Копирано'}catch(_){const g=getSelection();g.removeAllRanges();const n=document.createRange();n.selectNodeContents(x);g.addRange(n);b.textContent='Маркирано, копирай го'}setTimeout(()=>b.textContent='Копирай',2500)});
 const s=d.querySelector('.pr-s b');if(s)d.querySelector('.pr-c').addEventListener('change',()=>s.textContent=d.querySelectorAll('.pr-c input:checked').length+' от 10')});
+</script>
+<script>
+{ // „Продължи оттук“: следващата неотметната стъпка от пътеката
+const $=i=>document.getElementById(i),L=$('pt'),X=$('nx');
+if(L&&X){const li=[...L.children],Y='https://www.youtube.com/@ainasmetka?sub_confirmation=1';let cur;
+const draw=()=>{const d=li.filter(e=>e.querySelector('input').checked).length;cur=li.find(e=>!e.querySelector('input').checked);const a=cur&&cur.querySelector('a');
+$('nxH').textContent=!cur?'Мина цялата пътека':d?'Продължи оттук':'Нов си тук? Започни с първата стъпка';
+$('nxS').textContent=cur?a.textContent+' ('+cur.querySelector('small').textContent+')':'Абонирай се, за да не пропуснеш следващото видео.';
+$('nxG').textContent=!cur?'Абонирай се':d?'Продължи':'Започни';$('nxB').style.width=d/li.length*100+'%';$('nxN').textContent=d+' от '+li.length+' стъпки';
+X.href=cur?a.getAttribute('href'):Y;const o=/^http/.test(X.getAttribute('href'));if(o){X.target='_blank';X.rel='noopener'}else{X.removeAttribute('target');X.removeAttribute('rel')}X.hidden=false};
+X.addEventListener('click',()=>{if(!cur)return;const c=cur.querySelector('input');const mark=()=>{if(!c.checked){c.checked=true;c.dispatchEvent(new Event('change',{bubbles:true}))}};/^[^#]/.test(X.getAttribute('href'))&&!X.target?mark():setTimeout(mark,0)});
+new MutationObserver(draw).observe($('ptc'),{childList:true,characterData:true,subtree:true});draw()}
+}
 </script>
 </body>
 </html>
