@@ -802,7 +802,7 @@ $('nxH').textContent=!cur?'Мина цялата пътека':d?'Продълж
 $('nxS').textContent=cur?a.textContent+' ('+cur.querySelector('small').textContent+')':'Абонирай се, за да не пропуснеш следващото видео.';
 $('nxG').textContent=!cur?'Абонирай се':d?'Продължи':'Започни';$('nxB').style.width=d/li.length*100+'%';$('nxN').textContent=d+' от '+li.length+' стъпки';
 X.href=cur?a.getAttribute('href'):Y;const o=/^http/.test(X.getAttribute('href'));if(o){X.target='_blank';X.rel='noopener'}else{X.removeAttribute('target');X.removeAttribute('rel')}X.hidden=false};
-X.addEventListener('click',()=>{if(!cur)return;const c=cur.querySelector('input');const mark=()=>{if(!c.checked){c.checked=true;c.dispatchEvent(new Event('change',{bubbles:true}))}};/^[^#]/.test(X.getAttribute('href'))&&!X.target?mark():setTimeout(mark,0)});
+X.addEventListener('click',()=>{if(!cur)return;const c=cur.querySelector('input');const mark=()=>{if(!c.checked){c.checked=true;c.dispatchEvent(new Event('change',{bubbles:true}))}};try{const k='ains-path',o=JSON.parse(localStorage.getItem(k)||'{}')||{};o[cur.dataset.k]=true;localStorage.setItem(k,JSON.stringify(o))}catch(_){}setTimeout(mark,0)});
 new MutationObserver(draw).observe($('ptc'),{childList:true,characterData:true,subtree:true});draw()}
 }
 </script>
