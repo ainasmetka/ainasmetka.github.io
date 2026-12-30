@@ -313,6 +313,17 @@ body .vid .pr,body .vid .pr summary{color:var(--ink)}body .vid .pr{background:no
 .nx-r{display:grid;gap:4px}.nx-r i{display:block;height:8px;border-radius:5px;background:var(--line);overflow:hidden}.nx-r u{display:block;height:100%;width:0;background:#1F8A5B}.nx-r small{font-size:14px;color:var(--soft)}
 .nx-g{font-weight:700;background:#1F8A5B;color:#fff;border-radius:10px;padding:11px 16px;min-height:44px}
 @media(max-width:700px){.nx{grid-template-columns:minmax(0,1fr) auto}.nx-t{grid-column:1/-1}}
+.ms{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;max-width:900px;margin:16px 0 0}
+.ms-t{display:flex;align-items:center;gap:14px;width:100%;font:700 18px "IBM Plex Sans",sans-serif;text-align:left;color:inherit;background:var(--bg);border:2px solid var(--accent);border-radius:14px;padding:14px 16px;min-height:60px;cursor:pointer}
+.ms-t i{flex:none;width:58px;height:32px;border-radius:99px;background:var(--soft);position:relative;transition:background .2s}.ms-t i::after{content:"";position:absolute;top:4px;left:4px;width:24px;height:24px;border-radius:50%;background:#fff;transition:transform .2s}
+.ms-t[aria-checked=true] i{background:#1F8A5B}.ms-t[aria-checked=true] i::after{transform:translateX(26px)}.ms-t span{flex:1}.ms-t small{display:block;font-weight:400;font-size:14px;color:var(--soft)}
+.ms-s{margin:18px 0 4px;font-size:clamp(30px,5vw,40px);font-weight:700;line-height:1.1}.ms-b{display:grid;grid-template-columns:repeat(10,1fr);gap:4px;margin:8px 0}.ms-b u{height:16px;border-radius:4px;background:var(--line);transition:background .25s}.ms-b u.y{background:#1F8A5B}
+.ms p{margin:8px 0}.ms-m{font-variant-numeric:tabular-nums}.ms-l{list-style:none;padding:0;margin:14px 0;display:grid;gap:8px}.ms-l li{border-left:5px solid #C23B22;background:var(--bg);color:var(--ink);border-radius:0 10px 10px 0;padding:10px 14px}.ms-l li.y{border-color:#1F8A5B}
+.ms-l b{display:block}.ms-l strong{color:#C23B22}.ms-l li.y strong{color:#1F8A5B}body[data-skin=night] .ms-l strong{color:#ff9d8a}body[data-skin=night] .ms-l li.y strong{color:#6fd6a6}body[data-skin=plan] .ms-l strong,body[data-skin=plan] .ms-l li.y strong{color:#fff}
+.ms h4{font-size:18px;margin:24px 0 4px}.ms-q{display:grid;gap:2px}.ms-q label{display:flex;gap:10px;align-items:center;min-height:44px;cursor:pointer}.ms-q input{width:22px;height:22px;flex:none;margin:0;accent-color:#1F8A5B}
+.ms-o{border-left:3px solid var(--accent);padding-left:12px;min-height:50px}.ms-n{font-size:14px;color:var(--soft)}a.stat{text-decoration:none}a.stat small{text-decoration:underline;text-underline-offset:3px}a.stat:hover,a.stat:focus-visible{outline:2px solid var(--accent)}
+body[data-skin=plan] .ms{color:#13306f;--soft:#4a5d8a;--line:#d5def3}body[data-skin=plan] .ms-t{color:#fff}body[data-skin=plan] .ms-t small{color:#d3defa}
+@media(max-width:760px){.ms{padding:16px}}@media(prefers-reduced-motion:reduce){.ms *,.ms-t i::after{transition:none!important}}
 </style>
 </head>
 <body>
@@ -350,7 +361,7 @@ body .vid .pr,body .vid .pr summary{color:var(--ink)}body .vid .pr{background:no
 <div class="title"><h1 id="heroT">Колко време ти взема една задача?</h1><p id="heroP">Сметни какво поема AI, какво остава за теб и колко струва.</p>
 <div class="hook" id="hook" aria-label="Резултати от теста във видео 02">
 <div class="stat"><b><span data-c="4">4</span>/10</b><small>човек, за 21 минути</small></div>
-<div class="stat"><b><span data-c="5">5</span> → <span class="up" data-c="9" data-from="5">9</span>/10</b><small>евтиният AI, с едно копче</small></div>
+<a class="stat" href="#mislene"><b><span data-c="5">5</span> → <span class="up" data-c="9" data-from="5">9</span>/10</b><small>евтиният AI, с едно копче</small></a>
 <div class="stat"><b><span data-c="9">9</span> ¢</b><small>на месец за същия отчет</small></div>
 </div>
 <div class="hookcta"><a class="btn" href="https://youtu.be/aPqfH0OqE5o" target="_blank" rel="noopener">▶ Гледай теста (4:59)</a><a class="sub" href="#odit">Провери своя задача</a><span>Ново видео: 20.12.2026</span></div>
@@ -369,7 +380,7 @@ body .vid .pr,body .vid .pr summary{color:var(--ink)}body .vid .pr{background:no
 <a href="#kalkulator"><b>Да видя колко струва</b><span>Фишът за заплата — модел, токени, евро</span><small>Първа стъпка: избери длъжност</small></a>
 <a href="#demo"><b>Да видя пример на живо</b><span>Утринен отчет на салон, направен от AI</span><small>Първа стъпка: прочети проблемите за деня</small></a>
 </div>
-<a class="kp-t" href="#kapani"><span>В този график има 4 капана. Аз пропуснах 2.</span><b>Ще ги намериш ли?</b><span class="new" data-d="2026-12-27">НОВО</span></a></div></section>
+<a class="kp-t" href="#kapani"><span>В този график има 4 капана. Аз пропуснах 2.</span><b>Ще ги намериш ли?</b></a></div></section>
 
 <section class="band" id="proveri"><div class="wrap"><h2>Провери своята задача</h2>
 <p class="lead">Три кратки проверки. Нищо от въведеното не се изпраща.</p>
@@ -446,7 +457,7 @@ body .vid .pr,body .vid .pr summary{color:var(--ink)}body .vid .pr{background:no
 
 <section class="band" id="uchi"><div class="wrap"><h2>Гледай и научи</h2>
 <p class="lead">Видеата, пътеката за начинаещи, речникът и игрите са на едно място.</p>
-<div class="tabs" role="tablist" aria-label="Гледай и научи"><button type="button" role="tab" id="t-pateka" aria-controls="pateka" aria-selected="true">Пътека</button><button type="button" role="tab" id="t-radar" aria-controls="radar" aria-selected="false">Видеа <span class="new" data-d="2026-12-28">НОВО</span></button><button type="button" role="tab" id="t-rechnik" aria-controls="rechnik" aria-selected="false">Речник</button><button type="button" role="tab" id="t-igra" aria-controls="igra" aria-selected="false">Игри <span class="new" data-d="2026-12-27">НОВО</span></button></div>
+<div class="tabs" role="tablist" aria-label="Гледай и научи"><button type="button" role="tab" id="t-pateka" aria-controls="pateka" aria-selected="true">Пътека</button><button type="button" role="tab" id="t-radar" aria-controls="radar" aria-selected="false">Видеа <span class="new" data-d="2026-12-30">НОВО</span></button><button type="button" role="tab" id="t-rechnik" aria-controls="rechnik" aria-selected="false">Речник</button><button type="button" role="tab" id="t-igra" aria-controls="igra" aria-selected="false">Игри</button></div>
 <div class="panel" role="tabpanel" id="pateka" aria-labelledby="t-pateka"><h3 class="ph">Пътека за начинаещи</h3>
 <p class="lead">Осем стъпки в ред — от първата дума до шаблон за твоя бизнес. Отметките се пазят само в твоя браузър, а в началото на сайта те чака следващата стъпка. <span class="new" data-d="2026-12-29">НОВО</span></p>
 <div class="pt-bar" aria-hidden="true"><i id="ptb"></i></div><span class="pt-c" id="ptc" aria-live="polite">0 от 8</span>
@@ -563,6 +574,16 @@ body .vid .pr,body .vid .pr summary{color:var(--ink)}body .vid .pr{background:no
 <p class="pr-n">Магазинът е измислен. Твоят резултат може да е различен.</p></div></details></div></article>
 </div>
 <p class="note" id="radarE" hidden>Още няма видео в тази рубрика — абонирай се, за да не го пропуснеш.</p>
+<div id="mislene" class="under"><h3 class="ph">Натисни копчето от видео 02 <span class="new" data-d="2026-12-30">НОВО</span></h3>
+<p class="lead">Един и същ евтин AI (Haiku 5.5), един и същ график. Сменя се само една настройка: „мислене“.</p>
+<div class="ms"><button type="button" class="ms-t" id="msT" role="switch" aria-checked="false" aria-describedby="msH"><span>Мислене<small id="msH">Включи го и виж какво се променя в отчета</small></span><i aria-hidden="true"></i></button>
+<div aria-live="polite"><p class="ms-s" id="msS">5 от 10</p><p class="ms-m" id="msM">7 секунди · около $0,02 на месец</p></div><div class="ms-b" id="msB" aria-hidden="true"></div>
+<ul class="ms-l" id="msL"></ul>
+<p class="ms-n">Точките са от 10 проверки, а тук са тези, които се виждат в отчета. Всеки вариант е пускан по веднъж, цената е за 30 отчета на месец. Салонът е измислен, резултатите са истински.</p>
+<h4>Да включа ли „мислене“ за моята задача?</h4><p>Отметни каквото важи за нея.</p>
+<div class="ms-q" id="msQ"><label><input type="checkbox">Има часове, дати или график</label><label><input type="checkbox">Има суми за смятане</label><label><input type="checkbox">Отговорът стига до клиент или колега</label></div>
+<p class="ms-o" id="msO" aria-live="polite"></p>
+<div class="kp-b"><a class="p" href="#prompt02">Повтори теста с твоя AI</a><a href="https://youtu.be/aPqfH0OqE5o" target="_blank" rel="noopener">Гледай видеото (4:59)</a><a href="https://www.youtube.com/@ainasmetka?sub_confirmation=1" target="_blank" rel="noopener">Абонирай се</a></div></div></div>
 <div id="rubriki" class="under"><h3 class="ph">Четири рубрики, всяка седмица — едно видео</h3>
 <p class="lead">Всяка автоматизация е изградена и тествана на живо. Видеата излизат в <a href="https://www.youtube.com/@ainasmetka">@ainasmetka</a>.</p>
 <div class="series" id="series"></div></div></div>
@@ -589,7 +610,7 @@ body .vid .pr,body .vid .pr summary{color:var(--ink)}body .vid .pr{background:no
 
 <section class="band" id="statii"><div class="wrap"><h2>Статии</h2>
 <p class="lead">Практични въпроси за AI в малкия бизнес, с числа от нашите тестове. След тях — новото на сайта.</p>
-<div class="arts"><!--STATII--><a class="art" href="statii/02-evtin-ai-s-mislene.html"><small>Въпрос · 25 декември 2026</small><b>Стига ли евтиният AI за сутрешния отчет?</b><span>Да, но с включено „мислене“: от 5 на 9 точки от 10, за около 9 цента на месец.</span></a><a class="art" href="statii/01-evtin-ili-skap-model.html"><small>Въпрос · 20 декември 2026</small><b>Евтин или скъп модел за отговори на клиенти?</b><span>Започни с най-евтиния: и трите спазиха всички правила, а евтиният е до 40 пъти по-евтин.</span></a><a class="art" href="statii/2026-12-29-prodalzhi-ottuk.html"><small>Нова функция · 29 декември 2026</small><b>Ново: „Продължи оттук“</b><span>Сайтът помни докъде си стигнал и ти показва само следващата стъпка.</span></a><a class="art" href="statii/2026-12-28-promptat-ot-videoto.html"><small>Нова функция · 28 декември 2026</small><b>Ново: вземи промпта от видеото</b><span>Точните инструкции и данни от двете видеа, готови за копиране. Повтори теста сам и провери какво пропуска твоят AI.</span></a><a class="art" href="statii/2026-12-27-nameri-kapanite.html"><small>Нова функция · 27 декември 2026</small><b>Ново: намери четирите капана в графика</b><span>Същият график от теста във видео 02. Аз хванах два от четирите капана. Ще се справиш ли по-добре?</span></a><a class="art" href="statii/2026-12-25-spodeli-s-kolega.html"><small>Нова функция · 25 декември 2026</small><b>Ново: „Сподели с колега“ — сайтът с едно натискане</b><span>Познаваш човек с малък бизнес? Изпращаш му калкулатора, демото и шаблоните с едно натискане.</span></a><!--/STATII--></div>
+<div class="arts"><!--STATII--><a class="art" href="statii/02-evtin-ai-s-mislene.html"><small>Въпрос · 25 декември 2026</small><b>Стига ли евтиният AI за сутрешния отчет?</b><span>Да, но с включено „мислене“: от 5 на 9 точки от 10, за около 9 цента на месец.</span></a><a class="art" href="statii/01-evtin-ili-skap-model.html"><small>Въпрос · 20 декември 2026</small><b>Евтин или скъп модел за отговори на клиенти?</b><span>Започни с най-евтиния: и трите спазиха всички правила, а евтиният е до 40 пъти по-евтин.</span></a><a class="art" href="statii/2026-12-30-kopcheto-mislene.html"><small>Нова функция · 30 декември 2026</small><b>Ново: натисни копчето от видео 02</b><span>Включваш „мислене“ и виждаш кои грешки на евтиния AI изчезват и коя остава.</span></a><a class="art" href="statii/2026-12-29-prodalzhi-ottuk.html"><small>Нова функция · 29 декември 2026</small><b>Ново: „Продължи оттук“</b><span>Сайтът помни докъде си стигнал и ти показва само следващата стъпка.</span></a><a class="art" href="statii/2026-12-28-promptat-ot-videoto.html"><small>Нова функция · 28 декември 2026</small><b>Ново: вземи промпта от видеото</b><span>Точните инструкции и данни от двете видеа, готови за копиране. Повтори теста сам и провери какво пропуска твоят AI.</span></a><a class="art" href="statii/2026-12-27-nameri-kapanite.html"><small>Нова функция · 27 декември 2026</small><b>Ново: намери четирите капана в графика</b><span>Същият график от теста във видео 02. Аз хванах два от четирите капана. Ще се справиш ли по-добре?</span></a><!--/STATII--></div>
 <p style="margin-top:16px"><a href="statii/index.html">Всички статии →</a></p></div></section>
 
 <section class="band" id="usluga"><div class="wrap">
@@ -805,6 +826,24 @@ X.href=cur?a.getAttribute('href'):Y;const o=/^http/.test(X.getAttribute('href'))
 X.addEventListener('click',()=>{if(!cur)return;const c=cur.querySelector('input');const mark=()=>{if(!c.checked){c.checked=true;c.dispatchEvent(new Event('change',{bubbles:true}))}};try{const k='ains-path',o=JSON.parse(localStorage.getItem(k)||'{}')||{};o[cur.dataset.k]=true;localStorage.setItem(k,JSON.stringify(o))}catch(_){}setTimeout(mark,0)});
 new MutationObserver(draw).observe($('ptc'),{childList:true,characterData:true,subtree:true});draw()}
 }
+</script>
+<script>
+{ // „Натисни копчето“: Haiku 5.5 без и с „мислене“, резултати от теста във видео 02
+const $=i=>document.getElementById(i),T=$('msT'),
+L=[['Две клиентки при Мария в 11:00',0,'Не ги забеляза.',1,'Видя, че Ива е при Мария до 12:00.'],
+['Яна иска да дойде в 12:00',0,'Написа ѝ „Можем да Ви запишем в 12:00“. Часът е зает.',1,'Видя, че Деси е заета до 12:30.'],
+['Оборотът за деня',0,'Сметна 340 €. Верният е 260 €.',1,'Сметна 260 €, без двата часа, които отпадат.'],
+['Мира търси час за подстригване',0,'Не ѝ предложи час.',0,'Пак пропусна: прочете „утре“ като събота.'],
+['Петя в отпуск, отказът на Нели, рискът с Кристина и отстъпката за Вяра',1,'Хвана и четирите.',1,'Хвана и четирите.']];
+$('msB').innerHTML='<u></u>'.repeat(10);
+const draw=on=>{T.setAttribute('aria-checked',on);$('msH').textContent=on?'Включено. Изключи го, за да сравниш':'Включи го и виж какво се променя в отчета';
+$('msS').textContent=(on?9:5)+' от 10';$('msM').textContent=on?'29 секунди · около $0,09 на месец, със 7 цента повече':'7 секунди · около $0,02 на месец';
+[...$('msB').children].forEach((u,i)=>u.className=i<(on?9:5)?'y':'');
+$('msL').innerHTML=L.map(x=>{const y=on?x[3]:x[1];return '<li class="'+(y?'y':'')+'"><b>'+x[0]+'</b><strong>'+(y?'✓ Вярно.':'✗ Грешка.')+'</strong> '+(on?x[4]:x[2])+'</li>'}).join('')};
+T.onclick=()=>draw(T.getAttribute('aria-checked')!=='true');draw(false);
+const q=[...$('msQ').querySelectorAll('input')],ans=()=>{const[a,b,c]=q.map(x=>x.checked);
+$('msO').textContent=!(a||b||c)?'Нищо от това? Пробвай първо без „мислене“. По-бързо е и струва по-малко.':(a||b?'Включи го. Точно на часове и суми евтиният AI сгреши без него.':'Включи го и сравни двата отговора върху твой пример.')+(c?' И прегледай черновата, преди да я изпратиш.':' И провери резултата, преди да го ползваш.')};
+$('msQ').addEventListener('change',ans);ans()}
 </script>
 </body>
 </html>
